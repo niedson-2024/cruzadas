@@ -1,1 +1,7 @@
-
+[
+  {
+    "id": "neologismos",
+    "titulo": "Dicionário de Neologismos da Conscienciologia",
+    "arquivo": "livros/neologismos.json"
+  }
+]
