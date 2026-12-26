@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogo da Memória — Conscienciologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 px-4 py-3 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-xs font-semibold text-blue-700 hover:underline">← Portal</a>
+        <h1 class="text-lg font-bold">Jogo da Memória</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="livroSelect" class="border border-slate-300 rounded-md px-2 py-1.5 text-xs bg-white"><option value="todos">Todos os livros</option></select>
+        <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-md">
+          Carregar JSON<input type="file" id="jsonFile" accept=".json" class="hidden" />
+        </label>
+        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-1.5 rounded-md">Embaralhar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto p-4 flex-1">
+    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-3">
+      <span id="jogadas">Tentativas: 0</span>
+      <span id="pares">Pares: 0/6</span>
+    </div>
+    <div id="board" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+  </main>
+
+  <script>
+    const FALLBACK = [
+      { termo: "ADCON", definicao: "Unidade de lucidez recuperada pela conscin." },
+      { termo: "AMBIENTEX", definicao: "Meio onde a conscin projetada se manifesta fora do soma." },
+      { termo: "ANDROCHACRA", definicao: "O sexochacra do homem." },
+      { termo: "ANDROSSOMA", definicao: "O corpo humano masculino." },
+      { termo: "ANTIPENSENE", definicao: "Pensene antagônico, comum nas refutações." },
+      { termo: "AUTOPENSENE", definicao: "O pensene da própria consciência." }
+    ];
+    let acervo = {}, banco = [...FALLBACK];
+    let cartas = [], abertas = [], travado = false, tentativas = 0, paresAchados = 0;
+
+    function atualizarBanco() {
+      const id = document.getElementById("livroSelect").value;
+      const lista = id === "todos" ? Object.values(acervo).flat() : (acervo[id] || []);
+      banco = lista.length >= 6 ? lista : FALLBACK;
+    }
+
+    async function init() {
+      try {
+        const cat = await (await fetch("livros/index.json")).json();
+        const sel = document.getElementById("livroSelect");
+        for (const l of cat) {
+          sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`;
+          acervo[l.id] = await (await fetch(l.arquivo)).json();
+        }
+      } catch {}
+      atualizarBanco();
+      novoJogo();
+    }
+
+    document.getElementById("jsonFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const id = "local_" + Date.now();
+        acervo[id] = JSON.parse(ev.target.result);
+        const sel = document.getElementById("livroSelect");
+        sel.innerHTML += `<option value="${id}">${f.name}</option>`;
+        sel.value = id;
+        atualizarBanco();
+        novoJogo();
+      };
+      r.readAsText(f, "utf-8");
+    });
+
+    function novoJogo() {
+      const selecao = [...banco].sort(() => Math.random() - 0.5).slice(0, 6);
+      cartas = [];
+      selecao.forEach((v, i) => {
+        const defCurta = v.definicao.length > 130 ? v.definicao.slice(0, 130) + "..." : v.definicao;
+        cartas.push({ id: i, tipo: "termo", texto: v.termo, virada: false, achada: false });
+        cartas.push({ id: i, tipo: "def", texto: defCurta, virada: false, achada: false });
+      });
+      cartas.sort(() => Math.random() - 0.5);
+      abertas = []; travado = false; tentativas = 0; paresAchados = 0;
+      render();
+    }
+
+    function render() {
+      document.getElementById("jogadas").textContent = `Tentativas: ${tentativas}`;
+      document.getElementById("pares").textContent = `Pares: ${paresAchados}/6`;
+      const b = document.getElementById("board");
+      b.innerHTML = "";
+      cartas.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.className = `h-32 p-3 rounded-xl border-2 text-xs flex items-center justify-center text-center transition shadow-sm ${
+          c.achada ? "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold" :
+          c.virada ? "bg-white border-blue-600 text-slate-900" :
+          "bg-slate-800 border-slate-900 text-slate-400 font-bold hover:bg-slate-700"
+        }`;
+        btn.textContent = c.virada || c.achada ? c.texto : "?";
+        btn.addEventListener("click", () => virar(idx));
+        b.appendChild(btn);
+      });
+    }
+
+    function virar(idx) {
+      if (travado) return;
+      const c = cartas[idx];
+      if (c.virada || c.achada) return;
+      c.virada = true;
+      abertas.push(idx);
+      render();
+
+      if (abertas.length === 2) {
+        tentativas++;
+        const [i1, i2] = abertas;
+        if (cartas[i1].id === cartas[i2].id) {
+          cartas[i1].achada = cartas[i2].achada = true;
+          paresAchados++;
+          abertas = [];
+          render();
+        } else {
+          travado = true;
+          setTimeout(() => {
+            cartas[i1].virada = cartas[i2].virada = false;
+            abertas = [];
+            travado = false;
+            render();
+          }, 1100);
+        }
+      }
+    }
+
+    document.getElementById("livroSelect").addEventListener("change", () => { atualizarBanco(); novoJogo(); });
+    document.getElementById("btnNovo").addEventListener("click", novoJogo);
+    init();
+  </script>
+</body>
+</html>
