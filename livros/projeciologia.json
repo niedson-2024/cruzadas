@@ -1,0 +1,2235 @@
+[
+  {
+    "termo": "CIÊNCIA",
+    "grade": "CIENCIA",
+    "formato": "(7)",
+    "palavra_unica": true,
+    "definicao": "conjunto organizado de conhecimentos relativos a determinado objeto, especialmente os obtidos mediante a observação, verificação, experiência quanto aos fatos e método próprio; sistema de proposições rigorosamente demonstradas, constantes e gerais, ligadas entre si pelas relações de subordinação; conhecimento que não só apreende ou registra fatos, mas os demonstra pelas suas causas determinantes ou constitutivas."
+  },
+  {
+    "termo": "PARADIGMA CIENTÍFICO BÁSICO",
+    "grade": "PARADIGMA-CIENTIFICO-BASICO",
+    "formato": "(9-10-6)",
+    "palavra_unica": false,
+    "definicao": "modelo que orienta as regras das atividades e normas das pesquisas da Ciência em geral, como um todo."
+  },
+  {
+    "termo": "CONSCIENCIOLOGIA",
+    "grade": "CONSCIENCIOLOGIA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "Ciência que trata do estudo abrangente da consciência, executado pelas próprias consciências através dos atributos conscienciais, veículos de manifestação e fenômenos conscienciais multidimensionais."
+  },
+  {
+    "termo": "PROJECIOLOGIA",
+    "grade": "PROJECIOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "Ciência que trata da passagem da consciência intrafísica, ou extrafísica, para o estado projetado, e das condições da consciência neste estado; Ciência humana que investiga as projeções energéticas da consciência – através do corpo energético – e as projeções da própria consciência – através do psicossoma e do mentalsoma – para fora do corpo humano, ou seja, das ações da consciência operando fora do estado de restringimento intrafísico cerebral e de todo o corpo biológico."
+  },
+  {
+    "termo": "TERMINOLOGIA",
+    "grade": "TERMINOLOGIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "conjunto dos termos próprios de uma Ciência."
+  },
+  {
+    "termo": "HISTÓRICO DA PROJECIOLOGIA",
+    "grade": "HISTORICO-DA-PROJECIOLOGIA",
+    "formato": "(9-2-13)",
+    "palavra_unica": false,
+    "definicao": "exposição cronológica dos fatos projeciológicos."
+  },
+  {
+    "termo": "ANTIGUIDADE",
+    "grade": "ANTIGUIDADE",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "os povos, os homens (e mulheres) em si, e as crenças de outras eras ou dos tempos primevos da História da Humanidade."
+  },
+  {
+    "termo": "ESOTERISMO",
+    "grade": "ESOTERISMO",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "doutrina antiga ou atitude de espírito antiquada que preconizava reservar-se o ensinamento da verdade (científica, filosófica ou religiosa) a número restrito e fechado de pessoas escolhidas, em geral através de iniciações limitadas e secretas."
+  },
+  {
+    "termo": "EXOTERISMO",
+    "grade": "EXOTERISMO",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "doutrina mais recente, ou atitude de espírito moderna que preconiza transmitir o ensinamento da verdade (científica, filosófica) diretamente ao grande público sem restrição (divulgação popular, vulgarização do conhecimento)."
+  },
+  {
+    "termo": "EXPERIMENTAÇÃO LABORATORIAL",
+    "grade": "EXPERIMENTACAO-LABORATORIAL",
+    "formato": "(14-12)",
+    "palavra_unica": false,
+    "definicao": "método científico que consiste em observar um fenômeno natural sob condições determinadas que permitem aumentar o conhecimento que se tenha das manifestações ou leis que regem esse fenômeno."
+  },
+  {
+    "termo": "PIONEIRISMO",
+    "grade": "PIONEIRISMO",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "caráter ou qualidade de quem primeiro se antecipa, abre ou descobre caminho a outros seres iguais, através de região desconhecida ou empreendimento pioneiro."
+  },
+  {
+    "termo": "CRONOLOGIA PROJECIOLÓGICA",
+    "grade": "CRONOLOGIA-PROJECIOLOGICA",
+    "formato": "(10-14)",
+    "palavra_unica": false,
+    "definicao": "tratado das datas históricas, fatos dignos de registro"
+  },
+  {
+    "termo": "INTERDISCIPLINARIDADE",
+    "grade": "INTERDISCIPLINARIDADE",
+    "formato": "(21)",
+    "palavra_unica": true,
+    "definicao": "condição comum referente ou de abrangência de duas ou muitas disciplinas ou ramos do conhecimento; interação existente entre duas ou mais disciplinas."
+  },
+  {
+    "termo": "PARAPSICOLOGIA",
+    "grade": "PARAPSICOLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "ramo da Psicologia que trata do comportamento que não pode ser explicado ou descrito ainda em termos dos princípios físicos conhecidos, e que tem papel assegurado e irreversível na evolução do Homem, ou seja, o transcendente, além da Psicologia."
+  },
+  {
+    "termo": "BIOLOGIA",
+    "grade": "BIOLOGIA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "Ciência da vida em geral; estudo dos seres vivos em suas relações"
+  },
+  {
+    "termo": "MEDICINA",
+    "grade": "MEDICINA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "Arte ou Ciência de curar ou atenuar as doenças."
+  },
+  {
+    "termo": "ANTROPOLOGIA",
+    "grade": "ANTROPOLOGIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "Ciência natural que tem por objeto o estudo e a classificação dos caracteres físicos e culturais dos grupos humanos."
+  },
+  {
+    "termo": "SOCIOLOGIA",
+    "grade": "SOCIOLOGIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "estudo objetivo das relações que se estabelecem, consciente ou inconscientemente, entre pessoas que vivem em uma comunidade ou em um grupo social, ou entre grupos sociais diferentes que vivem no seio de uma sociedade mais ampla."
+  },
+  {
+    "termo": "FÍSICA",
+    "grade": "FISICA",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "ramo da ciência que estuda as leis e os processos naturais, os estados"
+  },
+  {
+    "termo": "ASTRONOMIA",
+    "grade": "ASTRONOMIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "Ciência que estuda a posição, os movimentos e a constituição dos"
+  },
+  {
+    "termo": "HISTÓRIA",
+    "grade": "HISTORIA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "narração metódica dos fatos notáveis ocorridos no desenvolvimento da vida dos povos, em particular, e na vida da humanidade, em geral; ciência e método que permitem aprender e transmitir os conhecimentos adquiridos através da tradição, e/ou por meio de documentos relativos à evolução e ao passado da Humanidade."
+  },
+  {
+    "termo": "CONSCIÊNCIA",
+    "grade": "CONSCIENCIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "atributo do conhecimento interior da própria existência e de suas modificações, altamente desenvolvido na espécie humana; número de interconexões da memória consciente, inconsciente, intuitiva e o sensoriamento energético e informacional interdimensional com discernimento, ao se observar ou estudar um fenômeno."
+  },
+  {
+    "termo": "PROJEÇÃO CONSCIENTE HUMANA",
+    "grade": "PROJECAO-CONSCIENTE-HUMANA",
+    "formato": "(8-10-6)",
+    "palavra_unica": false,
+    "definicao": "experiência peculiar de percepção do meio (ou ambiente), seja espontânea ou induzida, na qual o centro de consciência de alguém parece se situar em uma locação espacial separada do próprio corpo humano vivo (soma respirando); passagem da consciência do estado intrafísico para o estado projetado."
+  },
+  {
+    "termo": "PROJEÇÃO ANIMAL",
+    "grade": "PROJECAO-ANIMAL",
+    "formato": "(8-6)",
+    "palavra_unica": false,
+    "definicao": "projeção da consciência esboçante (princípio consciencial em evolução) do animal subumano para fora do seu corpo biológico."
+  },
+  {
+    "termo": "LIMITAÇÕES PROJETIVAS",
+    "grade": "LIMITACOES-PROJETIVAS",
+    "formato": "(10-10)",
+    "palavra_unica": false,
+    "definicao": "fatores que apresentam caráter desvantajoso cerceando a expansão dos objetivos e das aplicações práticas da projeção consciencial lúcida."
+  },
+  {
+    "termo": "AUTOBILOCAÇÃO",
+    "grade": "AUTOBILOCACAO",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "ato de o projetor(a) intrafísico encontrar e contemplar o próprio corpo humano cara a cara, estando a sua consciência fora dele, sediada em outro veículo de manifestação consciencial."
+  },
+  {
+    "termo": "AUTOSCOPIA",
+    "grade": "AUTOSCOPIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "faculdade e ato de o indivíduo ver ou sentir a si mesmo, diretamente, diante de si, conservando inteira consciência vígil, sem o auxílio de quaisquer recursos físicos."
+  },
+  {
+    "termo": "AUTOSCOPIA EXTERNA",
+    "grade": "AUTOSCOPIA-EXTERNA",
+    "formato": "(10-7)",
+    "palavra_unica": false,
+    "definicao": "faculdade e ato de o homem ou mulher se ver diante de si, estando no estado da vigília física ordinária."
+  },
+  {
+    "termo": "CATALEPSIA",
+    "grade": "CATALEPSIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "estado psicofísico caracterizado pelo enrijecimento dos membros, insensibilidade, respiração lenta e impossibilidade passageira de a consciência intrafísica lúcida mover o corpo humano estando sediada conscientemente dentro dele, em razão de uma dissociação entre a sensibilidade e as faculdades motoras."
+  },
+  {
+    "termo": "CLARIVIDÊNCIA",
+    "grade": "CLARIVIDENCIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "faculdade perceptiva da consciência projetada do corpo humano que permite adquirir informação acerca de objetos, eventos psíquicos, cenas e formas que estão perto, longe ou que se desenrolam no espaço, ou mesmo fora da dimensão intrafísica, através da percepção de imagens ou quadros."
+  },
+  {
+    "termo": "DEJAÍSMO PROJETIVO",
+    "grade": "DEJAISMO-PROJETIVO",
+    "formato": "(8-9)",
+    "palavra_unica": false,
+    "definicao": "conhecimento inconsciente, prévio, ou impressão de já ter visto ou encontrado uma pessoa, visitado determinado lugar, ou já ter vivido uma situação, os quais de fato o(a) percipiente jamais vira, estivera antes, ou vivera no estado da vigília física ordi nária, por ser impressão colhida pela consciência projetada durante projeção consciencial lúcida"
+  },
+  {
+    "termo": "EXPERIÊNCIA DA QUASE-MORTE",
+    "grade": "EXPERIENCIA-DA-QUASE-MORTE",
+    "formato": "(11-2-5-5)",
+    "palavra_unica": false,
+    "definicao": "ocorrência projetiva, involuntária ou forçada por circunstâncias humanas críticas, da consciência intrafísica, comum a doentes terminais, pacientes morituros e sobreviventes da morte clínica (primeira dessoma)."
+  },
+  {
+    "termo": "PROJEÇÃO ANTEFINAL",
+    "grade": "PROJECAO-ANTEFINAL",
+    "formato": "(8-9)",
+    "palavra_unica": false,
+    "definicao": "experiência da consciência fora do corpo humano, involuntária ou forçada, comum aos doentes terminais."
+  },
+  {
+    "termo": "PROJEÇÃO RESSUSCITADORA",
+    "grade": "PROJECAO-RESSUSCITADORA",
+    "formato": "(8-14)",
+    "palavra_unica": false,
+    "definicao": "experiência da consciência fora do corpo humano, involuntária, comum aos sobreviventes da morte clínica, pacientes não-terminais, ou aqueles que foram considerados tecnicamente mortos (dessomados), também chamados redivivos, ressuscitados, recuperados ou reanimados, quase sempre vítimas de acidentes diversos."
+  },
+  {
+    "termo": "INTUIÇÃO",
+    "grade": "INTUICAO",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "fenômeno de percepção instantânea e claro conhecimento íntimo através da apreensão, entrada súbita de pensamento ou idéia, verdade ou fato, na consciência quando projetada do corpo humano, sem a intervenção de qualquer processo racional; capacidade de considerar separadamente determinados conceitos e condições que intervêm normalmente em nosso pensar habitual."
+  },
+  {
+    "termo": "PRECOGNIÇÃO",
+    "grade": "PRECOGNICAO",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "faculdade perceptiva pela qual a consciência, plenamente projetada fora do corpo humano, fica conhecendo fatos indeterminados vindouros, inclusive objetos, cenas e formas distantes, no tempo futuro."
+  },
+  {
+    "termo": "PSICOMETRIA",
+    "grade": "PSICOMETRIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "conhecimento haurido pela consciência humana projetada do presente, do passado e de minúcias de aspectos de personalidades, por intermédio do contato extrafísico direto com o duplo de objetos físicos (catalisadores) pertencentes à época ou às épocas que deseja conhecer."
+  },
+  {
+    "termo": "VISÃO PANORÂMICA PROJETIVA",
+    "grade": "VISAO-PANORAMICA-PROJETIVA",
+    "formato": "(5-10-9)",
+    "palavra_unica": false,
+    "definicao": "visão retrospectiva espontânea, em bloco, ao mesmo tempo, de fatos humanos e condições psicológicas vividos pela consciência intrafísica projetada, através da superatividade da memória evocativa."
+  },
+  {
+    "termo": "AUTOPSICOFONIA",
+    "grade": "AUTOPSICOFONIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "faculdade de a consciência falar através dos mecanismos da fala do seu corpo humano enquanto permanece"
+  },
+  {
+    "termo": "BILOCAÇÃO",
+    "grade": "BILOCACAO",
+    "formato": "(9)",
+    "palavra_unica": true,
+    "definicao": "presença simultânea da personalidade de um indivíduo, homem ou mulher, em 2 sítios; ato de alguém estar e agir em 2 locais distintos por meios parapsíquicos; faculdade de a mesma consciência aparecer em mais de 1 corpo (veículo de manifestação) aparentemente ao mesmo tempo."
+  },
+  {
+    "termo": "ECTOPLASMIA",
+    "grade": "ECTOPLASMIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "aparecimento temporário de substâncias mais ou menos organizadas, em graus diversos de solidificação, possuindo características de objetos físicos e/ou formas humanas, – lábios, faces, olhos, cabeças, configurações completas, vestimentas, objetos de uso pessoal, – compostos por um agente desconhecido, aproveitando a exteriorização de ectoplasma."
+  },
+  {
+    "termo": "MEIA-MATERIALIZAÇÃO",
+    "grade": "MEIA-MATERIALIZACAO",
+    "formato": "(4-14)",
+    "palavra_unica": false,
+    "definicao": "materialização minúscula e breve produzida com a participação do projetor(a) intrafísico lúcido e espectador."
+  },
+  {
+    "termo": "ANIMAÇÃO SUSPENSA",
+    "grade": "ANIMACAO-SUSPENSA",
+    "formato": "(8-8)",
+    "palavra_unica": false,
+    "definicao": "estado no qual a consciência intrafísica tem suspensas, temporariamente, as funções vitais essenciais do seu corpo celular, retornando, depois, às suas condições fisiológicas normais, em certos casos sem ocorrer quaisquer danos à saúde, sobrevivendo as células em metabolismo de hibernação humana."
+  },
+  {
+    "termo": "FALSA CHEGADA",
+    "grade": "FALSA-CHEGADA",
+    "formato": "(5-7)",
+    "palavra_unica": false,
+    "definicao": "anúncio prévio da chegada física do projetor(a) a uma residência, feito pela presença antecipada da sua consciência, projetada através do psicossoma, em desusadas manifestações físicas percebidas por seres intrafísicos (conscins)."
+  },
+  {
+    "termo": "HETEROSCOPIA",
+    "grade": "HETEROSCOPIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "faculdade e ato de a consciência projetada ver o interior do corpo humano, órgãos e fenômenos da vida vegetativa de outras pessoas ou animais."
+  },
+  {
+    "termo": "MULTILOCAÇÃO FÍSICA",
+    "grade": "MULTILOCACAO-FISICA",
+    "formato": "(12-6)",
+    "palavra_unica": false,
+    "definicao": "presença aparentemente simultânea de uma pessoa em 3 ou mais lugares diferentes por meios parapsíquicos."
+  },
+  {
+    "termo": "PARAPIROGENIA PROJETIVA",
+    "grade": "PARAPIROGENIA-PROJETIVA",
+    "formato": "(13-9)",
+    "palavra_unica": false,
+    "definicao": "combustão na dimensão intrafísica causada pelas energias conscienciais do projetor humano projetado."
+  },
+  {
+    "termo": "PNEUMATOFONIA PROJETIVA",
+    "grade": "PNEUMATOFONIA-PROJETIVA",
+    "formato": "(13-9)",
+    "palavra_unica": false,
+    "definicao": "gênero do fenômeno físico da voz direta patrocinado diretamente por uma consciência intrafísica (conscin) projetada."
+  },
+  {
+    "termo": "POLTERGEIST",
+    "grade": "POLTERGEIST",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "fenômenos inteligentes, ruídos, alterações ou perturbações físicas diversas, normalmente inexplicáveis."
+  },
+  {
+    "termo": "PSICOFONIA",
+    "grade": "PSICOFONIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "ato de uma consciência intrafísica, conscin projetada – o comunicante – falar incorporado através do corpo humano e do mecanismo vocal de uma outra conscin, consciência intrafísica – o sensitivo – coincidente em seus veículos de manifestação; comunicação de uma consciex através do psicossoma de conscin projetada para dimensões extrafísicas mais densas."
+  },
+  {
+    "termo": "RAPS PROJETIVOS",
+    "grade": "RAPS-PROJETIVOS",
+    "formato": "(4-10)",
+    "palavra_unica": false,
+    "definicao": "batidas secas ou sons percussivos de intensidade variável, sem causa visível, conhecida, ou normal no caso, produzidos por uma consciência intrafísica (conscin) projetada."
+  },
+  {
+    "termo": "TELEPATIA EXTRAFÍSICA",
+    "grade": "TELEPATIA-EXTRAFISICA",
+    "formato": "(9-11)",
+    "palavra_unica": false,
+    "definicao": "transmissão e recepção do pensamento pelo processo de informação direta da conscin projetada na dimensão extrafísica, para outra conscin no estado da vigília física ordinária, ou outra conscin projetada, ou, ainda, uma consciência extrafísica (consciex)."
+  },
+  {
+    "termo": "PARATELEPORTAÇÃO",
+    "grade": "PARATELEPORTACAO",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "fenômeno composto de desmaterialização, levitação, aporto e rematerialização no qual a conscin, homem ou mulher, desaparece de repente e reaparece noutro local; ato ou processo de transportar objetos, seres humanos ou animais subumanos através do espaço sem qualquer meio mecânico."
+  },
+  {
+    "termo": "FENÔMENO CONCOMITANTE",
+    "grade": "FENOMENO-CONCOMITANTE",
+    "formato": "(8-12)",
+    "palavra_unica": false,
+    "definicao": "o que ocorre no contínuo espaço-tempo ou não, mas simultaneamente ao desenvolvimento da experiência da projeção consciente, de modo espontâneo"
+  },
+  {
+    "termo": "FENÔMENO PRELIMINAR",
+    "grade": "FENOMENO-PRELIMINAR",
+    "formato": "(8-10)",
+    "palavra_unica": false,
+    "definicao": "aquela ocorrência em ponto pequeno que precede no tempo, prepara, indica uma ocorrência maior, e, embora apresentando similitudes e correlações quanto à natureza entre ambas as manifestações, sobressaem determinadas diferenças marcantes"
+  },
+  {
+    "termo": "XENOFRENIA",
+    "grade": "XENOFRENIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "estado da consciência humana, fora do padrão normal da vigília física ordinária, induzido por agentes físicos, fisiológicos, psicológicos, farmacológicos ou parapsíquicos."
+  },
+  {
+    "termo": "DEVANEIO",
+    "grade": "DEVANEIO",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "enredo fantasioso criado pela imaginação durante o estado da vigília física ordinária da consciência humana ou conscin."
+  },
+  {
+    "termo": "VÁCUO EVOLUTIVO",
+    "grade": "VACUO-EVOLUTIVO",
+    "formato": "(5-9)",
+    "palavra_unica": false,
+    "definicao": "período diário em que o corpo humano do homem, da mulher e da criança se refaz biologicamente pelo sono natural, quando a consciência intrafísica também dorme sem experimentar vivências extrafísicas lúcidas."
+  },
+  {
+    "termo": "SONAMBULISMO",
+    "grade": "SONAMBULISMO",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "estado xenofrênico de sono, ou de transe semidesperto, que ocorre de modo espontâneo, ou induzido artificialmente, em que as faculdades subconscientes tomam o lugar da consciência normal e dirigem o corpo humano no desempenho de ações físicas, sejam comuns, erráticas (caminhar dormindo), falar dormindo (sonilóquios) ou altamente intelectuais (solucionar problemas)."
+  },
+  {
+    "termo": "SONHO NATURAL",
+    "grade": "SONHO-NATURAL",
+    "formato": "(5-7)",
+    "palavra_unica": false,
+    "definicao": "estado consciencial intermediário entre o estado da vigília física ordinária e o sono natural, caracterizado por um conjunto de idéias ou seqüência de imagens mais ou menos coerentes que se apresentam à consciência."
+  },
+  {
+    "termo": "IMAGEM ONÍRICA",
+    "grade": "IMAGEM-ONIRICA",
+    "formato": "(6-7)",
+    "palavra_unica": false,
+    "definicao": "imagem nascida no sonho, dentro da consciência, seja fantasia imaginativa, alucinatória, pesadelar, forma-pensamento ou morfopensene próprio, morfopensene de outra inteligência, ou percepção deturpada da realidade extrafísica."
+  },
+  {
+    "termo": "PROJEÇÃO SEMICONSCIENTE",
+    "grade": "PROJECAO-SEMICONSCIENTE",
+    "formato": "(8-14)",
+    "palavra_unica": false,
+    "definicao": "sonho no qual a consciência intrafísica ingressa, por algum tempo, em um estado em que sabe estar sonhando, contudo não consegue obter um grau maior de lucidez ininterrupta, durante todo o período, e nem se conscientiza de que experimentará"
+  },
+  {
+    "termo": "PESADELO",
+    "grade": "PESADELO",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "sonho aflitivo que tem como efeitos a agitação, a angústia e a opressão"
+  },
+  {
+    "termo": "HOLOSSOMA",
+    "grade": "HOLOSSOMA",
+    "formato": "(9)",
+    "palavra_unica": true,
+    "definicao": "instrumentos, corpos ou veículos pelos quais o ego (consciência) se manifesta nos universos físico e extrafísico."
+  },
+  {
+    "termo": "PRÉ-RESSOMA",
+    "grade": "PRE-RESSOMA",
+    "formato": "(3-7)",
+    "palavra_unica": false,
+    "definicao": "ativação e encarte da consciex, através do psicossoma, no holochacra com o início da conexão do cordão de prata no soma esboçante."
+  },
+  {
+    "termo": "CORPO HUMANO",
+    "grade": "CORPO-HUMANO",
+    "formato": "(5-6)",
+    "palavra_unica": false,
+    "definicao": "o corpo do indivíduo do reino Animal, ramo Cordata, classe Mamíferos, ordem Primatas, família Hominídia, gênero Homo, espécie Homo sapiens, o mais elevado nível de desenvolvimento animal sobre a Terra; a substância física ou estrutura material de cada homem, mulher e criança; o corpo que se alimenta de comida, sente os efeitos da fadiga, sofre desgaste, degeneração e desintegração."
+  },
+  {
+    "termo": "PINEAL",
+    "grade": "PINEAL",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "glândula de secreção endócrina situada de modo extremamente bem protegida junto ao centro do cérebro humano (outra glândula de secreção endócrina) – do qual, no entanto, não faz parte – encerrada entre os 2 hemisférios cerebrais,"
+  },
+  {
+    "termo": "EXAME EXTRAFÍSICO",
+    "grade": "EXAME-EXTRAFISICO",
+    "formato": "(5-11)",
+    "palavra_unica": false,
+    "definicao": "conjunto de informações obtidas através da análise executada pela consciência intrafísica projetada, do seu corpo humano, do seu psicossoma projetado, ou dos veículos de manifestação da consciência intrafísica ou o corpo humano, holochacra, psicossoma e o mentalsoma, na condição de coincidência; ou, ainda, do psicossoma da consciex."
+  },
+  {
+    "termo": "COINCIDÊNCIA HOLOSSOMÁTICA",
+    "grade": "COINCIDENCIA-HOLOSSOMATICA",
+    "formato": "(12-13)",
+    "palavra_unica": false,
+    "definicao": "condição de coexistência harmoniosa, interpenetração, justaposição, alinhamento, interdependência e inter-relação entre o ego, ou consciência, o mentalsoma, o psicossoma, o holochacra e o corpo humano, incluindo ainda neste complexo de estruturas, o cordão de ouro, ou a ligação entre o mentalsoma e o psicossoma, e a ligação deste"
+  },
+  {
+    "termo": "HOLOCHACRA",
+    "grade": "HOLOCHACRA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "invólucro vibratório, energético, luminoso, vaporoso e provisório que coexiste estruturalmente e circunvolve o corpo humano, estreitamente ligado à exteriorização de energias, ao cordão de prata e aos chacras; agente energético intermediário entre o psicossoma"
+  },
+  {
+    "termo": "PARAFISIOLOGIA",
+    "grade": "PARAFISIOLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "fisiologia dos veículos de manifestação da consciência, excluído"
+  },
+  {
+    "termo": "SOLTURA DO HOLOCHACRA",
+    "grade": "SOLTURA-DO-HOLOCHACRA",
+    "formato": "(7-2-10)",
+    "palavra_unica": false,
+    "definicao": "condição de liberdade relativa de atuação do paracorpo energético, ou holochacra, em relação ao corpo emocional, ou psicossoma, e ao corpo humano."
+  },
+  {
+    "termo": "PARAPATOLOGIA",
+    "grade": "PARAPATOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "patologia dos veículos de manifestação da consciência, excluído"
+  },
+  {
+    "termo": "CORDÃO DE PRATA",
+    "grade": "CORDAO-DE-PRATA",
+    "formato": "(6-2-5)",
+    "palavra_unica": false,
+    "definicao": "laço semimaterial que mantém o psicossoma ligado ao corpo humano com uma conexão inicial no psicossoma e outra, logo depois, no soma."
+  },
+  {
+    "termo": "ECTOPLASMA",
+    "grade": "ECTOPLASMA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "substância protoplásmica misteriosa, onímoda, que flui do corpo humano do sensitivo ectoplasta, através de cuja manipulação, seja pelo seu subconsciente ou através de consciexes, ocorrem fenômenos de ordem superfísica, incluindo a materialização ou ectoplasmia que pode ser manifestação parcial"
+  },
+  {
+    "termo": "PSICOSSOMA",
+    "grade": "PSICOSSOMA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "veículo da consciência que atua na dimensão extrafísica paratroposférica ou junto à crosta terrestre, e na dimensão extrafísica mais distante da crosta planetária deste planeta."
+  },
+  {
+    "termo": "PRIORIZAÇÃO CONSCIENCIAL",
+    "grade": "PRIORIZACAO-CONSCIENCIAL",
+    "formato": "(11-12)",
+    "palavra_unica": false,
+    "definicao": "colocação em primeiro lugar, preferência ou opção evolutiva exercida conforme o nível de maturidade da consciência quanto ao livre-arbítrio, na"
+  },
+  {
+    "termo": "VAMPIRO BIOENERGÉTICO",
+    "grade": "VAMPIRO-BIOENERGETICO",
+    "formato": "(7-13)",
+    "palavra_unica": false,
+    "definicao": "ser intrafísico, homem ou mulher, descompensado em suas energias conscienciais, que vive parasitando os demais, em geral de modo inconsciente."
+  },
+  {
+    "termo": "RELAÇÃO INTERCHACRAL",
+    "grade": "RELACAO-INTERCHACRAL",
+    "formato": "(7-12)",
+    "palavra_unica": false,
+    "definicao": "interação parafisiológica entre um e outro chacra, ou entre"
+  },
+  {
+    "termo": "CORDÃO DE OURO",
+    "grade": "CORDAO-DE-OURO",
+    "formato": "(6-2-4)",
+    "palavra_unica": false,
+    "definicao": "suposto elemento energético que mantém o mentalsoma ligado à paracabeça, ou mais apropriadamente, ao paracérebro do psicossoma."
+  },
+  {
+    "termo": "MENTALSOMA",
+    "grade": "MENTALSOMA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "veículo de manifestação da conscin quando esta consciência atua isoladamente, sem o corpo humano, o holochacra e a forma humanóide do psicossoma, sediado no corpo unificado, no paracérebro do psicossoma."
+  },
+  {
+    "termo": "ESPAÇO-TEMPO",
+    "grade": "ESPACO-TEMPO",
+    "formato": "(6-5)",
+    "palavra_unica": false,
+    "definicao": "unificação pela relatividade dos conceitos de espaço e de tempo no contínuo _____, onde o espaço perdeu seu caráter isolado e o tempo deixou de ser independente do referencial, sendo que os fenômenos físicos não mais passam apenas no espaço, ou se desenvolvem no tempo, mas ocorrem em uma entidade mais complexa, quadridimensional que é o _____, e cuja noção mais ampliada será exposta a seguir."
+  },
+  {
+    "termo": "PRIMEIRA DESSOMA",
+    "grade": "PRIMEIRA-DESSOMA",
+    "formato": "(8-7)",
+    "palavra_unica": false,
+    "definicao": "desativação e descarte do corpo humano com a ruptura do cordão de prata, voltando a conscin à sua condição de consciex, ainda com o holochacra, o psicossoma e o mentalsoma na condição de seus veículos de manifestação; passagem da conscin do estado intrafísico para o estado extrafísico."
+  },
+  {
+    "termo": "SEGUNDA DESSOMA",
+    "grade": "SEGUNDA-DESSOMA",
+    "formato": "(7-7)",
+    "palavra_unica": false,
+    "definicao": "desativação e descarte do holochacra incluindo a retirada dos resquícios do cordão de prata e da aura relativa ao holochacra, ficando a consciência extrafísica no mentalsoma, bem como no psicossoma que apresenta a sua própria aura."
+  },
+  {
+    "termo": "TERCEIRA DESSOMA",
+    "grade": "TERCEIRA-DESSOMA",
+    "formato": "(8-7)",
+    "palavra_unica": false,
+    "definicao": "desativação e descarte do psicossoma com a ruptura do cordão de ouro e a entrada da consciex na condição de Consciência Livre (CL), na qual se manifesta daí em diante, permanentemente, tão-só pelo mentalsoma."
+  },
+  {
+    "termo": "COSMOÉTICA",
+    "grade": "COSMOETICA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "conjunto das normas universais, intra e extrafísicas abrangentes, além dos princípios da moral social, dos eufemismos, convenções sociais, leis e rótulos humanos"
+  },
+  {
+    "termo": "CÓDIGO DE ÉTICA EXTRAFÍSICA",
+    "grade": "CODIGO-DE-ETICA-EXTRAFISICA",
+    "formato": "(6-2-5-11)",
+    "palavra_unica": false,
+    "definicao": "estudo metódico e sistemático de regras e preceitos úteis relativos às experiências da consciência humana projetada com lucidez do corpo humano."
+  },
+  {
+    "termo": "MATERIALISMO",
+    "grade": "MATERIALISMO",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "tendência, atitude ou sistema que entende que tudo é matéria"
+  },
+  {
+    "termo": "HOLOMATURIDADE",
+    "grade": "HOLOMATURIDADE",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "estado evolutivo em que o princípio consciencial adquire madureza a caminho do pleno desenvolvimento em sua evolução ou progressão multidimensional,"
+  },
+  {
+    "termo": "SENSO UNIVERSALISTA",
+    "grade": "SENSO-UNIVERSALISTA",
+    "formato": "(5-13)",
+    "palavra_unica": false,
+    "definicao": "condição consciencial íntima de conciliação e conformidade pura com todos os seres e coisas do Universo; estado da consciência já identificada com a comunidade universal, desperta plenamente para o universalismo puro, de modo irreversível."
+  },
+  {
+    "termo": "AUTODOMÍNIO CONSCIENCIAL",
+    "grade": "AUTODOMINIO-CONSCIENCIAL",
+    "formato": "(11-12)",
+    "palavra_unica": false,
+    "definicao": "condição do uso correto e vivência amadurecida do equilíbrio da consciência perante si mesma, os outros princípios conscienciais (consciências em"
+  },
+  {
+    "termo": "SABEDORIA ESSENCIAL",
+    "grade": "SABEDORIA-ESSENCIAL",
+    "formato": "(9-9)",
+    "palavra_unica": false,
+    "definicao": "aquele conjunto de conhecimentos que se aprofunda mais da estrutura da consciência em si, em suas múltiplas dimensões quanto às manifestações ou autopensenes, se estendendo de modo mais duradouro no tempo evolutivo consciencial e, portanto,"
+  },
+  {
+    "termo": "ERA CONSCIENCIAL",
+    "grade": "ERA-CONSCIENCIAL",
+    "formato": "(3-12)",
+    "palavra_unica": false,
+    "definicao": "aquela na qual a média das consciências humanas encontrar-se-á suficientemente melhorada através dos impactos, redefinições, revoluções e evoluções criadas pela projeção consciente generalizada."
+  },
+  {
+    "termo": "TAREFA ASSISTENCIAL HUMANA",
+    "grade": "TAREFA-ASSISTENCIAL-HUMANA",
+    "formato": "(6-12-6)",
+    "palavra_unica": false,
+    "definicao": "serviço de auxílio fraterno de uma consciência em"
+  },
+  {
+    "termo": "AUTOCRÍTICA",
+    "grade": "AUTOCRITICA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "crítica feita por alguém sobre si mesmo ou sobre os seus próprios"
+  },
+  {
+    "termo": "LAVAGEM SUBCEREBRAL",
+    "grade": "LAVAGEM-SUBCEREBRAL",
+    "formato": "(7-11)",
+    "palavra_unica": false,
+    "definicao": "método pelo qual, por meio de cansaço sistematicamente produzido, de agentes químicos, persuasão, doutrinação e incessante atormentação, se procura converter pessoas destituídas da livre determinação de sua vontade, a um credo, em geral político, que não abraçaria se estivessem em liberdade."
+  },
+  {
+    "termo": "ANÁLISE CRONOLÓGICA",
+    "grade": "ANALISE-CRONOLOGICA",
+    "formato": "(7-11)",
+    "palavra_unica": false,
+    "definicao": "exame detalhado de cada elemento constituinte ou parte decomponível de um fenômeno, tendo em vista conhecer sua natureza, proporções, funções, limites, relações e conseqüências quanto à cronologia natural das ocorrências fenomênicas."
+  },
+  {
+    "termo": "BASE FÍSICA",
+    "grade": "BASE-FISICA",
+    "formato": "(4-6)",
+    "palavra_unica": false,
+    "definicao": "local selecionado e seguro onde fica repousando o corpo humano da consciência intrafísica enquanto esta se projeta a partir dele."
+  },
+  {
+    "termo": "ACÚSTICA",
+    "grade": "ACUSTICA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "parte da Física que estuda as oscilações e ondas ocorrentes em meios elásticos, cujas freqüências estão compreendidas entre 20 e 20.000 Hz, percebidas pelos ouvidos como ondas sonoras; ciência física de análise matricial que estuda os sons e os ruídos."
+  },
+  {
+    "termo": "AUXILIAR EM TERRA",
+    "grade": "AUXILIAR-EM-TERRA",
+    "formato": "(8-2-5)",
+    "palavra_unica": false,
+    "definicao": "guardião intrafísico do corpo humano incapacitado e vazio da consciência do projetor(a), durante a sua projeção consciente."
+  },
+  {
+    "termo": "VIGÍLIA FÍSICA",
+    "grade": "VIGILIA-FISICA",
+    "formato": "(7-6)",
+    "palavra_unica": false,
+    "definicao": "estado desperto ou consciente da conscin mantido pelo centro de vigilância da mente (ponteiro da consciência)."
+  },
+  {
+    "termo": "DECÚBITO DORSAL",
+    "grade": "DECUBITO-DORSAL",
+    "formato": "(8-6)",
+    "palavra_unica": false,
+    "definicao": "posição física, horizontal, de quem está deitado de costas (V. Fig. 18, página 1.129)."
+  },
+  {
+    "termo": "TÉCNICA",
+    "grade": "TECNICA",
+    "formato": "(7)",
+    "palavra_unica": true,
+    "definicao": "conjunto de preceitos ou processos de que se serve uma Ciência, bem como a habilidade para usar essas normas ou a parte prática."
+  },
+  {
+    "termo": "MULETA PSICOFÍSICA",
+    "grade": "MULETA-PSICOFISICA",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "recurso indutor ou fator desencadeante usado por você, projetor(a) principiante, antes do início do experimento, com o objetivo de obter a técnica para você se projetar conscientemente ou apenas dinamizá-la."
+  },
+  {
+    "termo": "CONCENTRAÇÃO MENTAL",
+    "grade": "CONCENTRACAO-MENTAL",
+    "formato": "(12-6)",
+    "palavra_unica": false,
+    "definicao": "focalização direta, sem desvios, dos seus sentidos e faculdades mentais conscientes sobre um só assunto."
+  },
+  {
+    "termo": "RESPIRAÇÃO RÍTMICA",
+    "grade": "RESPIRACAO-RITMICA",
+    "formato": "(10-7)",
+    "palavra_unica": false,
+    "definicao": "exercício respiratório baseado em um ritmo peculiar de respiração, ou com a expiração mais lenta do que a normal."
+  },
+  {
+    "termo": "FUGA IMAGINATIVA",
+    "grade": "FUGA-IMAGINATIVA",
+    "formato": "(4-11)",
+    "palavra_unica": false,
+    "definicao": "ação voluntária da sua imaginação criativa que permite a separação da sua consciência e do seu cérebro, ou a liberação do psicossoma carregando a sua consciência para se manifestar em outra dimensão (V. Fig. 19, página 1.130)."
+  },
+  {
+    "termo": "POSTURAS PROJETIVAS",
+    "grade": "POSTURAS-PROJETIVAS",
+    "formato": "(8-10)",
+    "palavra_unica": false,
+    "definicao": "conjunto de posições psicológicas e físicas tomadas por você a fim de projetar a sua consciência, com lucidez, do corpo humano ou do soma."
+  },
+  {
+    "termo": "AUTO-IMAGEM PROJETIVA",
+    "grade": "AUTO-IMAGEM-PROJETIVA",
+    "formato": "(4-6-9)",
+    "palavra_unica": false,
+    "definicao": "imagem, no caso, estritamente física ou humana que você tem, mentalmente, de si mesmo e que lhe ajuda a se projetar conscientemente do soma ou"
+  },
+  {
+    "termo": "FATOR PROJECIONAL",
+    "grade": "FATOR-PROJECIONAL",
+    "formato": "(5-11)",
+    "palavra_unica": false,
+    "definicao": "alvo mental, seja objeto-alvo ou local-alvo específico, usado por você como suporte psicofisiológico para a sua projeção consciente."
+  },
+  {
+    "termo": "HETERO-HIPNOSE",
+    "grade": "HETERO-HIPNOSE",
+    "formato": "(6-7)",
+    "palavra_unica": false,
+    "definicao": "procedimento pelo qual uma pessoa – o hipnotizador(a) – dotado de vigorosa força de vontade e certo psiquismo, ou magnetismo congênito (paragenético), influi sobre outra – o hipnotizado(a) – anulando a consciência e a vontade deste, e colocando-o em um estado psíquico peculiar, com transe ou não, que libera os seus poderes subconscientes, executando o hipnotizado(a), por fim, o que lhe sugere o hipnotizador(a) pela concentração sobre um pensamento, uma idéia, um local ou uma pessoa, inclusive podendo ocorrer, então, sugestões"
+  },
+  {
+    "termo": "IMAGENS PROJECIOGÊNICAS",
+    "grade": "IMAGENS-PROJECIOGENICAS",
+    "formato": "(7-15)",
+    "palavra_unica": false,
+    "definicao": "figurações mentais objetivas que estimulam a sua consciência a deixar o corpo humano através do psicossoma."
+  },
+  {
+    "termo": "JEJUM PROJETIVO",
+    "grade": "JEJUM-PROJETIVO",
+    "formato": "(5-9)",
+    "palavra_unica": false,
+    "definicao": "a abstinência parcial e temporária de alimentação com a finalidade de produzir a projeção da consciência lúcida para fora do corpo humano (soma)."
+  },
+  {
+    "termo": "MANTRA",
+    "grade": "MANTRA",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "fórmula verbal empregada nos rituais hindus, budistas, muçulmanos, judeus, cristãos, na _____-ioga, no cabalismo e nas técnicas de meditação, geralmente muito breve, uma ou poucas palavras para provocar uma condição parapsíquica, relaxamento ou projeção"
+  },
+  {
+    "termo": "EXPERIMENTO DE CHRISTOS",
+    "grade": "EXPERIMENTO-DE-CHRISTOS",
+    "formato": "(11-2-8)",
+    "palavra_unica": false,
+    "definicao": "técnica da indução de estado alterado da consciência com eventual ocorrência de estado hipnagógico, estado vibracional, projeção consciente, clarividência viajora, retrocognição, precognição ou simplesmente devaneio, fabulação e imagens oníricas, submetendo-se a pessoa a massagens e auto-sugestões, com ajuda externa, porém sem sofrer hipnose franca e sem perder a consciência vígil ordinária."
+  },
+  {
+    "termo": "DESPERTAMENTO FÍSICO MUSICAL",
+    "grade": "DESPERTAMENTO-FISICO-MUSICAL",
+    "formato": "(13-6-7)",
+    "palavra_unica": false,
+    "definicao": "ato de acordar o dormidor(a) intrafísico, em horário predeterminado, exatamente quando a sua consciência se encontra projetada do corpo humano, a fim de chamá-la com a rememoração completa das experiências extrafísicas."
+  },
+  {
+    "termo": "CONTROLE DO SONHO",
+    "grade": "CONTROLE-DO-SONHO",
+    "formato": "(8-2-5)",
+    "palavra_unica": false,
+    "definicao": "projeção consciencial lúcida produzida a partir do sonho natural comum quando a sua consciência, de algum modo, torna-se lúcida, provocando a passagem da condição passiva para a condição ativa, desfazendo as imagens oníricas e controlando, ou superintendendo de fato, o mais possível, os acontecimentos e vivências extrafísicas."
+  },
+  {
+    "termo": "PROJEÇÃO PELO MENTALSOMA",
+    "grade": "PROJECAO-PELO-MENTALSOMA",
+    "formato": "(8-4-10)",
+    "palavra_unica": false,
+    "definicao": "estado de expansão máxima da sua consciência em nível de mentalização supra-racional e supra-sensória."
+  },
+  {
+    "termo": "PROJEÇÃO PINEAL",
+    "grade": "PROJECAO-PINEAL",
+    "formato": "(8-6)",
+    "palavra_unica": false,
+    "definicao": "processo pelo qual você, na condição de consciência intrafísica, se projeta do seu corpo humano através da excitação da glândula pineal."
+  },
+  {
+    "termo": "ROTINA",
+    "grade": "ROTINA",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "ação habitual realizada dia após dia; seqüência de atos que se observa pela força do hábito, ou seja, pela repetição freqüente."
+  },
+  {
+    "termo": "ROTAÇÃO DO PSICOSSOMA",
+    "grade": "ROTACAO-DO-PSICOSSOMA",
+    "formato": "(7-2-10)",
+    "palavra_unica": false,
+    "definicao": "método pelo qual você produz a projeção da sua consciência pelo psicossoma através de movimentos rotatórios com este veículo consciencial."
+  },
+  {
+    "termo": "ROTAÇÃO DO CORPO HUMANO",
+    "grade": "ROTACAO-DO-CORPO-HUMANO",
+    "formato": "(7-2-5-6)",
+    "palavra_unica": false,
+    "definicao": "método para você produzir a projeção da consciência através do psicossoma empregando movimentos rotatórios ao seu corpo físico."
+  },
+  {
+    "termo": "SEDE",
+    "grade": "SEDE",
+    "formato": "(4)",
+    "palavra_unica": true,
+    "definicao": "sensação interna de necessidade, humana, fisiológica, comum, produzida pela necessidade (carência) de água (H2O) ou a vontade de beber."
+  },
+  {
+    "termo": "DIAGNÓSTICO PROJETIVO",
+    "grade": "DIAGNOSTICO-PROJETIVO",
+    "formato": "(11-9)",
+    "palavra_unica": false,
+    "definicao": "aquele que tem por objeto a identificação da enfermidade baseando-se no exame extrafísico (Para-semiologia) do paciente ou evoluciente, homem ou mulher, feito fisicamente à distância, mas diretamente pelo projetor(a) projetado, ou semiprojetado, sob transe hipnótico, e através do fenômeno da clarividência viajora."
+  },
+  {
+    "termo": "PROJECIOTERAPIA",
+    "grade": "PROJECIOTERAPIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "tratamento, alívio ou remissão de enfermidades, seja de origem orgânica, psíquica ou parapsíquica do projetor(a) ou de outrem, através da produção da projeção"
+  },
+  {
+    "termo": "SINAL PROJETIVO",
+    "grade": "SINAL-PROJETIVO",
+    "formato": "(5-9)",
+    "palavra_unica": false,
+    "definicao": "ocorrência ostensiva que caracteriza a condição de aperfeiçoamento dos processos que produzem a projeção consciente."
+  },
+  {
+    "termo": "AURA PROJETIVA",
+    "grade": "AURA-PROJETIVA",
+    "formato": "(4-9)",
+    "palavra_unica": false,
+    "definicao": "sensação ou fenômeno particular que precede o início da projeção da consciência do corpo humano ou soma."
+  },
+  {
+    "termo": "ENTORPECIMENTO FÍSICO",
+    "grade": "ENTORPECIMENTO-FISICO",
+    "formato": "(14-6)",
+    "palavra_unica": false,
+    "definicao": "ausência passageira de sensibilidade e, portanto, da ação do corpo humano quando os sentidos entram em torpor, constituindo-se tal fato o primeiro sinal pessoal da descoincidência dos veículos de manifestação da conscin."
+  },
+  {
+    "termo": "BALLONNEMENT",
+    "grade": "BALLONNEMENT",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "sensação de expansão física, porém, na verdade, de origem extrafísica, ou proveniente do holochacra, de qualquer área do corpo humano, seja, o rosto, os membros, o tronco ou até mesmo todo o organismo celular, que parecem crescer, se avolumar, dilatar, estufar e inflar ao modo ou semelhantes a um balão."
+  },
+  {
+    "termo": "PRÉ-DECOLAGEM",
+    "grade": "PRE-DECOLAGEM",
+    "formato": "(3-9)",
+    "palavra_unica": false,
+    "definicao": "estado preliminar da consciência intrafísica imediatamente anterior à decolagem do psicossoma deixando o corpo humano, ou à projeção direta da consciência"
+  },
+  {
+    "termo": "ESTADO VIBRACIONAL",
+    "grade": "ESTADO-VIBRACIONAL",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "condição na qual o holochacra e o psicossoma aceleram as vibrações a fim de escaparem às vibrações lentas do corpo humano, o que pode produzir a projeção da consciência intrafísica através do psicossoma (V. Fig. 24, página 1.135)."
+  },
+  {
+    "termo": "HIPNAGOGIA",
+    "grade": "HIPNAGOGIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "condição crepuscular de transição da consciência (conscin) que caracteriza o intervalo sonolento entre o estado da vigília física ordinária e o estado do sono natural; estado alterado da consciência introdutório ao sono natural, caracterizado por imagens oníricas, visões alucinatórias e representações devido à exacerbação da imaginação, com efeitos visuais e auditivos."
+  },
+  {
+    "termo": "CONSCIÊNCIA DUPLA",
+    "grade": "CONSCIENCIA-DUPLA",
+    "formato": "(11-5)",
+    "palavra_unica": false,
+    "definicao": "sensação de se estar em 2 centros de consciência ao mesmo tempo, ou seja, em 2 veículos de manifestação simultaneamente, no caso, quase sempre, no cérebro físico e a consciência no mentalsoma, preso este ao paracérebro do psicossoma."
+  },
+  {
+    "termo": "VISÃO DUPLA EXTRAFÍSICA",
+    "grade": "VISAO-DUPLA-EXTRAFISICA",
+    "formato": "(5-5-11)",
+    "palavra_unica": false,
+    "definicao": "visualização simultânea de 2 ambientes ou cenários diferentes, diretamente através dos olhos humanos – neste caso, por intermédio do cérebro (os olhos são apenas os órgãos visuais, porém é o cérebro que vê) – e também através da visão extrafísica (os paraolhos), neste caso, por intermédio da relação psicossoma-mentalsoma, fora do organismo celular, seja dentro do quarto de dormir (alcova energeticamente blindada) ou mais além."
+  },
+  {
+    "termo": "BRADICINESIA EXTRAFÍSICA",
+    "grade": "BRADICINESIA-EXTRAFISICA",
+    "formato": "(12-11)",
+    "palavra_unica": false,
+    "definicao": "condição da morosidade anormal dos movimentos extrafísicos da consciência intrafísica quando projetada através do psicossoma."
+  },
+  {
+    "termo": "DECOLAGEM POR AFUNDAMENTO",
+    "grade": "DECOLAGEM-POR-AFUNDAMENTO",
+    "formato": "(9-3-11)",
+    "palavra_unica": false,
+    "definicao": "exteriorização da consciência intrafísica, manifestando-se através do psicossoma, na qual se tem a sensação paracinestésica de afundar-se ou escorregar para baixo, através dos membros, articulações, tendões e músculos do corpo humano."
+  },
+  {
+    "termo": "INSTABILIDADE DO PSICOSSOMA",
+    "grade": "INSTABILIDADE-DO-PSICOSSOMA",
+    "formato": "(13-2-10)",
+    "palavra_unica": false,
+    "definicao": "estado freqüente de movimentação extrafísica do psicossoma, de breve duração, logo após completar o ato da decolagem consciente ou inconsciente da consciência deixando o corpo humano e que consiste da combinação de uma oscilação vertical e uma oscilação ao redor do seu eixo transversal."
+  },
+  {
+    "termo": "RASTRO DE LUZ",
+    "grade": "RASTRO-DE-LUZ",
+    "formato": "(6-2-3)",
+    "palavra_unica": false,
+    "definicao": "vestígios, fagulhas, cintilações ou sinais luminosos que às vezes o psicossoma da conscin deixa para trás de si ao se deslocar na dimensão extrafísica, notadamente quando em alta velocidade e portando consigo as energias conscienciais do holochacra."
+  },
+  {
+    "termo": "RESPIRAÇÃO HUMANA",
+    "grade": "RESPIRACAO-HUMANA",
+    "formato": "(10-6)",
+    "palavra_unica": false,
+    "definicao": "ato de inspirar e expirar, enchendo e esvaziando os 2 pulmões, pelo qual o organismo humano absorve oxigênio e expele gás carbônico."
+  },
+  {
+    "termo": "HIBERNAÇÃO CONSCIENCIAL",
+    "grade": "HIBERNACAO-CONSCIENCIAL",
+    "formato": "(10-12)",
+    "palavra_unica": false,
+    "definicao": "estado de descoincidência mínima natural, às vezes de apenas alguns centímetros, entre o corpo humano e o psicossoma que se tornam inativos ou quietos, fato que ocorre sempre quando alguém entra no sono natural, ou seja, dorme."
+  },
+  {
+    "termo": "ELONGAÇÃO EXTRAFÍSICA",
+    "grade": "ELONGACAO-EXTRAFISICA",
+    "formato": "(9-11)",
+    "palavra_unica": false,
+    "definicao": "projeção parcial caracterizada pelo alongamento ou alteração para maior no comprimento, dimensão ou volume sentido e observável de parte do psicossoma, notadamente os paramembros ou membros extrafísicos."
+  },
+  {
+    "termo": "DESPERTAMENTO EXTRAFÍSICO",
+    "grade": "DESPERTAMENTO-EXTRAFISICO",
+    "formato": "(13-11)",
+    "palavra_unica": false,
+    "definicao": "ato de a conscin acordar, plenamente lúcida, algures,"
+  },
+  {
+    "termo": "AUTOCONSCIÊNCIA EXTRAFÍSICA",
+    "grade": "AUTOCONSCIENCIA-EXTRAFISICA",
+    "formato": "(15-11)",
+    "palavra_unica": false,
+    "definicao": "estado de lucidez consciencial fora do corpo humano que permite à conscin ter absoluta certeza de que não está sonhando, nem tampouco se acha"
+  },
+  {
+    "termo": "ORIENTAÇÃO PROJETIVA",
+    "grade": "ORIENTACAO-PROJETIVA",
+    "formato": "(10-9)",
+    "palavra_unica": false,
+    "definicao": "ato de conscientização do próprio paradeiro extrafísico ou do local exato onde a própria consciência se encontra quando projetada do corpo humano, e a sua situação em relação ao ambiente extrafísico."
+  },
+  {
+    "termo": "AMBIENTE EXTRAFÍSICO",
+    "grade": "AMBIENTE-EXTRAFISICO",
+    "formato": "(8-11)",
+    "palavra_unica": false,
+    "definicao": "local onde a conscin projetada se localiza fora do corpo humano e do mundo geográfico tridimensional; esfera ou dimensão de vida além da dimensão intrafísica, material ou humana de existência."
+  },
+  {
+    "termo": "COMUNIDADE EXTRAFÍSICA",
+    "grade": "COMUNIDADE-EXTRAFISICA",
+    "formato": "(10-11)",
+    "palavra_unica": false,
+    "definicao": "campo de energia consciencial, no caso, grupal, formado pelo conglomerado dos morfopensenes de grupos de consciexes afins, coesas através dos vínculos de profundos, complexos e permanentes auto-interesses."
+  },
+  {
+    "termo": "CÉREBRO HUMANO",
+    "grade": "CEREBRO-HUMANO",
+    "formato": "(7-6)",
+    "palavra_unica": false,
+    "definicao": "a substância material mais organizada sobre a face da Terra, parte do sistema nervoso central alojada dentro do crânio humano, ou sob o elmo ósseo protetor, atualmente considerada uma grande glândula de secreção endócrina."
+  },
+  {
+    "termo": "PARACÉREBRO",
+    "grade": "PARACEREBRO",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "cérebro extrafísico do psicossoma tanto da consciência que esteja dessomada (consciex), ressomada (conscin), ou projetada (projetor ou projetora) temporariamente através do psicossoma, com ou sem lucidez extrafísica plena."
+  },
+  {
+    "termo": "ATENÇÃO EXTRAFÍSICA",
+    "grade": "ATENCAO-EXTRAFISICA",
+    "formato": "(7-11)",
+    "palavra_unica": false,
+    "definicao": "aplicação cuidadosa da consciência projetada a alguma"
+  },
+  {
+    "termo": "ESCALA DE OBSERVAÇÃO",
+    "grade": "ESCALA-DE-OBSERVACAO",
+    "formato": "(6-2-10)",
+    "palavra_unica": false,
+    "definicao": "sistema de referência escolhido pela consciência para encarar e analisar os fenômenos da vida cotidiana."
+  },
+  {
+    "termo": "IMPOSSIBILIDADE EXTRAFÍSICA",
+    "grade": "IMPOSSIBILIDADE-EXTRAFISICA",
+    "formato": "(15-11)",
+    "palavra_unica": false,
+    "definicao": "tudo aquilo que seja de fato irrealizável à conscin"
+  },
+  {
+    "termo": "ENERGIA CONSCIENCIAL",
+    "grade": "ENERGIA-CONSCIENCIAL",
+    "formato": "(7-12)",
+    "palavra_unica": false,
+    "definicao": "aquela energia imanente que a consciência emprega em suas manifestações ou pensenizações em geral."
+  },
+  {
+    "termo": "RECEPÇÃO DE ENERGIAS",
+    "grade": "RECEPCAO-DE-ENERGIAS",
+    "formato": "(8-2-8)",
+    "palavra_unica": false,
+    "definicao": "absorção e interiorização consciente ou inconsciente de forças assimiladas das consciências intra e extrafísicas, bem como de fontes da natureza, plantas, águas e outras, que circunvolvem a conscin na condição de personalidade intrafísica."
+  },
+  {
+    "termo": "TENEPES",
+    "grade": "TENEPES",
+    "formato": "(7)",
+    "palavra_unica": true,
+    "definicao": "técnica energética pessoal ou a transmissão energética da conscin, homem ou mulher, comandada por uma consciex amparadora, no estado da vigília física ordinária, diretamente para consciexes, ou conscins projetadas, intangíveis e invisíveis à visão humana"
+  },
+  {
+    "termo": "MORFOPENSENES",
+    "grade": "MORFOPENSENES",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "formações mentais modeladas e organizadas pela energia e o dinamismo do pensamento (pensenes), guiadas pela vontade e enriquecidas pela imaginação da consciência tanto intrafísica quanto extrafísica."
+  },
+  {
+    "termo": "ROMANCE EXTRAFÍSICO",
+    "grade": "ROMANCE-EXTRAFISICO",
+    "formato": "(7-11)",
+    "palavra_unica": false,
+    "definicao": "conjunto dos atos pelos quais a consciência intrafísica namora ou tem um caso amoroso, positivo, estando projetada do seu corpo humano."
+  },
+  {
+    "termo": "CONGRESSUS SUBTILIS",
+    "grade": "CONGRESSUS-SUBTILIS",
+    "formato": "(10-8)",
+    "palavra_unica": false,
+    "definicao": "união parassexual invisível durante o repouso físico de uma conscin com uma consciex, ou mesmo, muito raramente, uma conscin projetada."
+  },
+  {
+    "termo": "AUTOLUMINOSIDADE EXTRAFÍSICA",
+    "grade": "AUTOLUMINOSIDADE-EXTRAFISICA",
+    "formato": "(16-11)",
+    "palavra_unica": false,
+    "definicao": "qualidade pela qual a consciência intrafísica projetada, e muitas consciexes junto à Terra, irradiam luz através dos seus veículos de manifestação"
+  },
+  {
+    "termo": "ELASTICIDADE EXTRAFÍSICA",
+    "grade": "ELASTICIDADE-EXTRAFISICA",
+    "formato": "(12-11)",
+    "palavra_unica": false,
+    "definicao": "propriedade que apresenta o psicossoma (no caso, dos seres humanos), quando submetido à ação da vontade da conscin projetada por este veículo, de se deformar como instrumento de manifestação e, em seguida, retornar à forma primitiva, original,"
+  },
+  {
+    "termo": "INAUDIBILIDADE EXTRAFÍSICA",
+    "grade": "INAUDIBILIDADE-EXTRAFISICA",
+    "formato": "(14-11)",
+    "palavra_unica": false,
+    "definicao": "qualidade pela qual as conscins projetadas e muitas consciexes junto à troposfera da Terra não podem ser ouvidas pelos seres intrafísicos na vigília ordinária, sejam aqueles projetados pelo psicossoma ou pelo mentalsoma."
+  },
+  {
+    "termo": "INVISIBILIDADE EXTRAFÍSICA",
+    "grade": "INVISIBILIDADE-EXTRAFISICA",
+    "formato": "(14-11)",
+    "palavra_unica": false,
+    "definicao": "qualidade pela qual a consciência intrafísica projetada e muitas consciexes junto à troposfera da Terra não podem ordinariamente ser visíveis aos seres intrafísicos, ao se manifestarem diretamente pelo psicossoma ou pelo mentalsoma."
+  },
+  {
+    "termo": "MULTIPLICIDADE EXTRAFÍSICA",
+    "grade": "MULTIPLICIDADE-EXTRAFISICA",
+    "formato": "(14-11)",
+    "palavra_unica": false,
+    "definicao": "qualidade pela qual a conscin projetada e muitas consciexes junto à troposfera da Terra multiplicam a forma do psicossoma, cujos simulacros podem aparecer em locais diversos, ao mesmo tempo."
+  },
+  {
+    "termo": "TRANSLOCAÇÃO EXTRAFÍSICA",
+    "grade": "TRANSLOCACAO-EXTRAFISICA",
+    "formato": "(12-11)",
+    "palavra_unica": false,
+    "definicao": "locomoção em geral da consciência intrafísica quando"
+  },
+  {
+    "termo": "CHUVA EXTRAFÍSICA",
+    "grade": "CHUVA-EXTRAFISICA",
+    "formato": "(5-11)",
+    "palavra_unica": false,
+    "definicao": "torrente de recursos energéticos positivos que às vezes flui na"
+  },
+  {
+    "termo": "FOGO EXTRAFÍSICO",
+    "grade": "FOGO-EXTRAFISICO",
+    "formato": "(4-11)",
+    "palavra_unica": false,
+    "definicao": "massa de chamas extrafísicas que surgem em certos ambientes ou distritos extrafísicos paratroposféricos, ou mesmo nativos, com a finalidade de purificar o ambiente através do saneamento dos morfopensenes residuais, antigos, negativos e densos."
+  },
+  {
+    "termo": "EMOÇÃO EXTRAFÍSICA",
+    "grade": "EMOCAO-EXTRAFISICA",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "reação intensa e breve da consciência projetada a um lance inesperado, a qual se acompanha de um estado afetivo de conotação penosa ou agradável."
+  },
+  {
+    "termo": "EUFOREX",
+    "grade": "EUFOREX",
+    "formato": "(7)",
+    "palavra_unica": true,
+    "definicao": "estado de satisfação, invulnerabilidade e otimismo com a sensação de perfeito bem-estar, alegria intensa ou euforia além de toda verbalização, que assoberba a consciência intrafísica projetada através do psicossoma, em certas circunstâncias na dimensão extrafísica, especialmente paratroposférica."
+  },
+  {
+    "termo": "ZOANTROPIA",
+    "grade": "ZOANTROPIA",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "suposta ocorrência pela qual um ser humano pode, sob certas condições, se transformar em animal inferior ou subumano."
+  },
+  {
+    "termo": "MUTAÇÃO EXTRAFÍSICA",
+    "grade": "MUTACAO-EXTRAFISICA",
+    "formato": "(7-11)",
+    "palavra_unica": false,
+    "definicao": "faculdade pela qual a consciência varia ou deforma constantemente a forma humanóide do psicossoma."
+  },
+  {
+    "termo": "MIMETIZAÇÃO EXTRAFÍSICA",
+    "grade": "MIMETIZACAO-EXTRAFISICA",
+    "formato": "(11-11)",
+    "palavra_unica": false,
+    "definicao": "assemelhamento da consciência intrafísica projetada, através da faculdade de autotransfiguração do psicossoma, ao ambiente extrafísico onde a mesma"
+  },
+  {
+    "termo": "INTERVIVÊNCIA CONSCIENCIAL",
+    "grade": "INTERVIVENCIA-CONSCIENCIAL",
+    "formato": "(13-12)",
+    "palavra_unica": false,
+    "definicao": "experiência conjunta, simultânea, de duas (dupla ou casal) ou mais consciências (grupo, falange ou coletividade)."
+  },
+  {
+    "termo": "IDÉIA ORIGINAL",
+    "grade": "IDEIA-ORIGINAL",
+    "formato": "(5-8)",
+    "palavra_unica": false,
+    "definicao": "aquisição de informação nova por parte da consciência."
+  },
+  {
+    "termo": "IDÉIA ORIGINAL HISTÓRICA",
+    "grade": "IDEIA-ORIGINAL-HISTORICA",
+    "formato": "(5-8-9)",
+    "palavra_unica": false,
+    "definicao": "aquisição de informação nova executada por personalidade (pré-serenão ou pré-serenona) que se tornou célebre em sua época, ficando registrada nos"
+  },
+  {
+    "termo": "IDÉIA ORIGINAL ATUAL",
+    "grade": "IDEIA-ORIGINAL-ATUAL",
+    "formato": "(5-8-5)",
+    "palavra_unica": false,
+    "definicao": "aquisição de informação nova, na hora presente, através das"
+  },
+  {
+    "termo": "ALVO MENTAL PROJETIVO",
+    "grade": "ALVO-MENTAL-PROJETIVO",
+    "formato": "(4-6-9)",
+    "palavra_unica": false,
+    "definicao": "meta predeterminada que a consciência objetiva alcançar, através da mentalização e da decisão da vontade autodeterminada, ao se ver lúcida fora do corpo"
+  },
+  {
+    "termo": "LOCAL INTERDITADO",
+    "grade": "LOCAL-INTERDITADO",
+    "formato": "(5-11)",
+    "palavra_unica": false,
+    "definicao": "distrito humano ou ambiente extrafísico os quais a consciência intrafísica projetada deve evitar, ou considerar espontaneamente vedados para si, por motivos e conveniências pessoais, devido a outros seres e circunstâncias do ambiente, ou por existirem ali"
+  },
+  {
+    "termo": "INDIVÍDUO",
+    "grade": "INDIVIDUO",
+    "formato": "(9)",
+    "palavra_unica": true,
+    "definicao": "consciência temporariamente ressomada, possuidora de um corpo humano masculino (androssoma) ou feminino (ginossoma), biocibernético, cognitivo, auto-regulado, através do qual se manifesta, transformando-se, na maturidade física, em um produto humano de condicionamentos e desenvolvimentos psicossociais."
+  },
+  {
+    "termo": "INTRAFISICALIDADE",
+    "grade": "INTRAFISICALIDADE",
+    "formato": "(17)",
+    "palavra_unica": true,
+    "definicao": "condição passageira da consciência quando vivendo restringida no corpo humano, ou do princípio consciencial restringido a um corpo ainda animal ou vegetal."
+  },
+  {
+    "termo": "CONSCIEX",
+    "grade": "CONSCIEX",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "a consciência quando livre do corpo humano, em períodos mais longos, intermissivos ou durante os intervalos entre duas vidas intrafísicas."
+  },
+  {
+    "termo": "DESAPARECIMENTO EXTRAFÍSICO",
+    "grade": "DESAPARECIMENTO-EXTRAFISICO",
+    "formato": "(15-11)",
+    "palavra_unica": false,
+    "definicao": "desaparição repentina, em determinado ambiente ou comunidade extrafísica, de consciex ou conscin projetada."
+  },
+  {
+    "termo": "ABORDAGEM EXTRAFÍSICA",
+    "grade": "ABORDAGEM-EXTRAFISICA",
+    "formato": "(9-11)",
+    "palavra_unica": false,
+    "definicao": "contato, de algum modo, de uma consciência com outra"
+  },
+  {
+    "termo": "SER INABORDÁVEL",
+    "grade": "SER-INABORDAVEL",
+    "formato": "(3-11)",
+    "palavra_unica": false,
+    "definicao": "ser humano ou consciex em situação difícil ou posição crítica óbvia, na qual a consciência intrafísica projetada deve evitar fazer qualquer abordagem devido a razões ou conveniências pessoais, de outros seres ou a ele mesmo, porque qualquer interferência dela (conscin projetada) seria passível de perturbar o ser (ser-alvo no caso) ou provocar-lhe"
+  },
+  {
+    "termo": "AUTOTOQUE EXTRAFÍSICO-FÍSICO",
+    "grade": "AUTOTOQUE-EXTRAFISICO-FISICO",
+    "formato": "(9-11-6)",
+    "palavra_unica": false,
+    "definicao": "ato de o projetor ou projetora tatear o próprio corpo humano estando a sua consciência projetada fora dele, noutro veículo de manifestação."
+  },
+  {
+    "termo": "ACOPLAMENTO ÁURICO",
+    "grade": "ACOPLAMENTO-AURICO",
+    "formato": "(11-6)",
+    "palavra_unica": false,
+    "definicao": "desenvolvimento de empatia, interfusão e junção temporária das auras energéticas dos veículos de manifestação de duas ou mais consciências."
+  },
+  {
+    "termo": "AMPARADOR EXTRAFÍSICO",
+    "grade": "AMPARADOR-EXTRAFISICO",
+    "formato": "(9-11)",
+    "palavra_unica": false,
+    "definicao": "consciex benfazeja, que existe separada do protoplasma, auxiliar da consciência intrafísica durante as saídas extrafísicas, nos períodos vividos fora do corpo humano, e na vida humana durante a vigília física ordinária."
+  },
+  {
+    "termo": "EVOCAÇÃO",
+    "grade": "EVOCACAO",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "ato da vontade pelo qual se convoca a presença extrafísica de consciexes, ou conscins projetadas, que acabam aparecendo junto ao evocador, seja na dimensão paratroposférica ou distante da dimensão intrafísica."
+  },
+  {
+    "termo": "EVOCAÇÃO INCONSCIENTE",
+    "grade": "EVOCACAO-INCONSCIENTE",
+    "formato": "(8-12)",
+    "palavra_unica": false,
+    "definicao": "convocação mental feita sem intenção e de modo despercebido pela conscin ou consciex, seja na dimensão física ou extrafísica."
+  },
+  {
+    "termo": "PROJETOR-COMUNICANTE",
+    "grade": "PROJETOR-COMUNICANTE",
+    "formato": "(8-11)",
+    "palavra_unica": false,
+    "definicao": "consciência intrafísica que se manifesta através de uma sensitiva ou sensitivo humano, como se fosse uma consciex."
+  },
+  {
+    "termo": "ENERGIZAÇÃO A TRÊS",
+    "grade": "ENERGIZACAO-A-TRES",
+    "formato": "(11-1-4)",
+    "palavra_unica": false,
+    "definicao": "transferência de energia consciencial transmitida por amparador ou amparadora através de 2 sensitivos (ou sensitivas), simultaneamente, uma conscin projetada consciente e outra conscin em transe parapsíquico convencional."
+  },
+  {
+    "termo": "COMUNICAÇÃO INTERVIVOS",
+    "grade": "COMUNICACAO-INTERVIVOS",
+    "formato": "(11-10)",
+    "palavra_unica": false,
+    "definicao": "comunicação anímico-parapsíquica, física, da conscin projetada do soma ou corpo celular, com consciências vígeis de outros seres humanos."
+  },
+  {
+    "termo": "APARIÇÃO INTERVIVOS",
+    "grade": "APARICAO-INTERVIVOS",
+    "formato": "(8-10)",
+    "palavra_unica": false,
+    "definicao": "ação do aparecimento da consciência da projetora ou do projetor intrafísico, projetado, a outros seres intrafísicos."
+  },
+  {
+    "termo": "ATAQUE EXTRAFÍSICO",
+    "grade": "ATAQUE-EXTRAFISICO",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "ato de alguém atacar agressivamente a personalidade da projetora ou do projetor humano no estado da vigília física ordinária ou quando projetada do soma"
+  },
+  {
+    "termo": "DESSOMANTE",
+    "grade": "DESSOMANTE",
+    "formato": "(10)",
+    "palavra_unica": true,
+    "definicao": "consciência intrafísica, homem ou mulher, que alcançou o trecho final da vida intrafísica, dispondo de menor expectativa de existência humana, vivendo além dos 65 anos, idade aceita hoje como sendo o início da fase do envelhecimento, ou terceira idade."
+  },
+  {
+    "termo": "AGENDA EXTRAFÍSICA",
+    "grade": "AGENDA-EXTRAFISICA",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "anotação por escrito da relação de alvos mentais extrafísicos, prioritários, que o projetor (ou projetora) projetado deve procurar atingir gradativamente, de maneira cronológica, estabelecendo esquemas inteligentes ao seu desenvolvimento."
+  },
+  {
+    "termo": "RETORNO À BASE FÍSICA",
+    "grade": "RETORNO-A-BASE-FISICA",
+    "formato": "(7-1-4-6)",
+    "palavra_unica": false,
+    "definicao": "ação da saída da consciência intrafísica projetada de onde está, na dimensão extrafísica, até o local físico onde descansa o seu corpo humano, quase sempre no período final de uma projeção consciencial lúcida."
+  },
+  {
+    "termo": "PÓS-INTERIORIZAÇÃO",
+    "grade": "POS-INTERIORIZACAO",
+    "formato": "(3-14)",
+    "palavra_unica": false,
+    "definicao": "estado da consciência intrafísica imediatamente posterior à interiorização do psicossoma no corpo humano, ou à interiorização do mentalsoma na cabeça extrafísica do psicossoma (paracabeça) já no corpo denso."
+  },
+  {
+    "termo": "REPERCUSSÕES PSICOFÍSICAS",
+    "grade": "REPERCUSSOES-PSICOFISICAS",
+    "formato": "(12-12)",
+    "palavra_unica": false,
+    "definicao": "reações ocorridas entre 2 veículos de manifestação consciencial, no ato de entrarem em contato entre si, seja entre veículos diferentes de uma só consciência, ou entre veículos semelhantes de duas ou mais consciências."
+  },
+  {
+    "termo": "REPERCUSSÃO EXTRAFÍSICA",
+    "grade": "REPERCUSSAO-EXTRAFISICA",
+    "formato": "(11-11)",
+    "palavra_unica": false,
+    "definicao": "reflexo do corpo humano, inanimado na base física, sobre o psicossoma da consciência intrafísica projetada temporariamente na dimensão extrafísica."
+  },
+  {
+    "termo": "REPERCUSSÃO FÍSICA",
+    "grade": "REPERCUSSAO-FISICA",
+    "formato": "(11-6)",
+    "palavra_unica": false,
+    "definicao": "reflexo do psicossoma da consciência intrafísica, projetada temporariamente na dimensão extrafísica, sobre o seu corpo humano na oportunidade inanimado"
+  },
+  {
+    "termo": "AUTOTELECINESIA",
+    "grade": "AUTOTELECINESIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "toque extrafísico, com ou sem interiorização súbita, de um segmento da forma humanóide do psicossoma parcialmente projetado, mais comum de dedo, mão, braço, pé ou perna, geralmente causando contração muscular e movimento espasmódico rápido"
+  },
+  {
+    "termo": "HIPNOPOMPIA",
+    "grade": "HIPNOPOMPIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "condição de transição do sono natural, ou estado de consciência introdutório ao despertamento físico, no semi-sono que precede o ato de acordar, caracterizado por imagens oníricas com efeitos auditivos e visões alucinatórias que subsistem após o ato do despertar intrafísico."
+  },
+  {
+    "termo": "DESPERTAMENTO FÍSICO",
+    "grade": "DESPERTAMENTO-FISICO",
+    "formato": "(13-6)",
+    "palavra_unica": false,
+    "definicao": "ação pela qual a consciência projetada acorda na dimensão intrafísica ou humana logo após a projeção consciente; entrada da consciência no estado da vigília física ordinária depois de qualquer estado alterado da consciência, sonho, sono ou outro."
+  },
+  {
+    "termo": "DESCOINCIDÊNCIA VÍGIL",
+    "grade": "DESCOINCIDENCIA-VIGIL",
+    "formato": "(15-5)",
+    "palavra_unica": false,
+    "definicao": "condição psicofísica do projetor ou projetora consciencial, após uma interiorização em que a conscin se percebe com o psicossoma, com ou sem o holochacra, fora do estado da coincidência dos seus veículos de manifestação, em pleno estado da vigília física ordinária, sem se sentir completamente integrado ao corpo humano."
+  },
+  {
+    "termo": "MENTE",
+    "grade": "MENTE",
+    "formato": "(5)",
+    "palavra_unica": true,
+    "definicao": "a totalidade organizada das estruturas e processos físicos, conscientes, inconscientes e endopsíquicos da consciência quando intrafísica ou conscin, homem ou mulher."
+  },
+  {
+    "termo": "REMEMORAÇÃO PROJETIVA",
+    "grade": "REMEMORACAO-PROJETIVA",
+    "formato": "(11-9)",
+    "palavra_unica": false,
+    "definicao": "ato pelo qual a consciência intrafísica recorda as suas experiências vividas durante o período em que esteve projetada fora do corpo humano."
+  },
+  {
+    "termo": "REMEMORAÇÃO EM BLOCO",
+    "grade": "REMEMORACAO-EM-BLOCO",
+    "formato": "(11-2-5)",
+    "palavra_unica": false,
+    "definicao": "rememoração rápida, integral e coerente dos eventos extrafísicos pela conscin recém-interiorizada no corpo humano."
+  },
+  {
+    "termo": "MEMÓRIA QUÁDRUPLA",
+    "grade": "MEMORIA-QUADRUPLA",
+    "formato": "(7-9)",
+    "palavra_unica": false,
+    "definicao": "rememoração simultânea pela consciência intrafísica projetada e em estado de expansão, de fatos semelhantes ou inter-relacionados simultaneamente de 4 fontes, épocas, lugares ou circunstâncias existenciais diversas."
+  },
+  {
+    "termo": "PROJECIOGRAFIA",
+    "grade": "PROJECIOGRAFIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "conjunto das autodescrições e relatos minuciosos das projeções conscientes pessoais de um projetor ou projetora, ou de vários projetores conscienciais."
+  },
+  {
+    "termo": "CONFIRMAÇÃO PROJETIVA",
+    "grade": "CONFIRMACAO-PROJETIVA",
+    "formato": "(11-9)",
+    "palavra_unica": false,
+    "definicao": "efeito de confirmar-se, na dimensão humana, a experiência extrafísica vivenciada pela conscin projetada."
+  },
+  {
+    "termo": "RECESSO PROJETIVO",
+    "grade": "RECESSO-PROJETIVO",
+    "formato": "(7-9)",
+    "palavra_unica": false,
+    "definicao": "fase existencial da consciência intrafísica caracterizada pela cessação espontânea – temporária quase sempre – das experiências projetivas conscientes, dentro de uma seqüência de experimentos projetivos, autolúcidos e intensivos."
+  },
+  {
+    "termo": "ANIMISMO",
+    "grade": "ANIMISMO",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "conjunto dos fenômenos intracorpóreos (somáticos) e extracorpóreos produzidos pelo próprio indivíduo, sem interferência externa, ou no caso da , exclusivamente pela consciência intrafísica lúcida, ou o projetor(a) consciencial considerado como ser intrafísico."
+  },
+  {
+    "termo": "SENSITIVO",
+    "grade": "SENSITIVO",
+    "formato": "(9)",
+    "palavra_unica": true,
+    "definicao": "homem ou mulher que exerce o parapsiquismo (no caso humano) ou a faculdade psicofisiológica parapsíquica de sentir, perceber ou captar a influência direta das dimensões extrafísicas e das consciexes, inclusive das consciências intrafísicas projetadas do corpo"
+  },
+  {
+    "termo": "TRANSE",
+    "grade": "TRANSE",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "estado psicofisiológico, ou alterado da mente, com características marcantes, tais como redução da lucidez, suspensão da atividade voluntária e dissociação da consciência que se torna passiva à manifestação de outra consciência através do emprego dos seus veículos de manifestação consciencial."
+  },
+  {
+    "termo": "PRIMEIRA PROJEÇÃO CONSCIENTE",
+    "grade": "PRIMEIRA-PROJECAO-CONSCIENTE",
+    "formato": "(8-8-10)",
+    "palavra_unica": false,
+    "definicao": "experimento inicial da consciência lúcida do projetor ou projetora fora do corpo humano, ocasião em que a sua pessoa entra na projeciocracia."
+  },
+  {
+    "termo": "PROJEÇÃO CONSCIENCIAL DUPLA",
+    "grade": "PROJECAO-CONSCIENCIAL-DUPLA",
+    "formato": "(8-12-5)",
+    "palavra_unica": false,
+    "definicao": "projeção da consciência intrafísica por 1 veículo de manifestação e, logo a seguir, por outro, psicossoma ou mentalsoma, ou vice-versa, sem ocorrer a interiorização da mesma consciência no corpo humano, durante toda a experimentação."
+  },
+  {
+    "termo": "CURSO INTERMISSIVO",
+    "grade": "CURSO-INTERMISSIVO",
+    "formato": "(5-12)",
+    "palavra_unica": false,
+    "definicao": "conjunto das disciplinas ensinadas em classes, de acordo com programas traçados em série de aulas, adaptados a diferentes níveis de adiantamento dos alunos da Materiologia, ou Holorresomática, durante os períodos intermissivos (intermissões) das"
+  },
+  {
+    "termo": "PROJEÇÃO-FUGA",
+    "grade": "PROJECAO-FUGA",
+    "formato": "(8-4)",
+    "palavra_unica": false,
+    "definicao": "aquele experimento em que a consciência intrafísica procura fugir do corpo humano injuriado fisicamente de algum modo, especialmente através do psicossoma,"
+  },
+  {
+    "termo": "PROJEÇÃO CONSCIENCIAL SONORA",
+    "grade": "PROJECAO-CONSCIENCIAL-SONORA",
+    "formato": "(8-12-6)",
+    "palavra_unica": false,
+    "definicao": "exteriorização da consciência pelo psicossoma do corpo humano, ocorrendo ou não a sua aparição física sonora, ou pelo menos, a sua fala, que se torna audível por outras pessoas, ou o som característico da sua pessoa, em local distante da base"
+  },
+  {
+    "termo": "EVENTO EXTRAFÍSICO",
+    "grade": "EVENTO-EXTRAFISICO",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "fato ou fenômeno extrafísico vivenciado pela consciência intrafísica projetada e, portanto, detectado por suas parapercepções fora do corpo humano."
+  },
+  {
+    "termo": "TRAUMA EXTRAFÍSICO",
+    "grade": "TRAUMA-EXTRAFISICO",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "afluxo de excitações excessivo à tolerância da consciência intrafísica projetada e à sua capacidade de dominar e metabolizar parapsiquicamente estas excitações; alteração consciencial causada por todo fator fora do corpo humano que abala o equilíbrio e a lucidez da consciência intrafísica projetada."
+  },
+  {
+    "termo": "MEDO",
+    "grade": "MEDO",
+    "formato": "(4)",
+    "palavra_unica": true,
+    "definicao": "sentimento de grande inquietação ante a noção de um perigo externo real ou reação ante um perigo sem objeto real, mera ameaça imaginária."
+  },
+  {
+    "termo": "MALEFÍCIO",
+    "grade": "MALEFICIO",
+    "formato": "(9)",
+    "palavra_unica": true,
+    "definicao": "ato de exercer dano, mal ou prejuízo a alguém ou sobre algo."
+  },
+  {
+    "termo": "MINIPROJETOR",
+    "grade": "MINIPROJETOR",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "criança, menino ou menina, que projeta a consciência do corpo"
+  },
+  {
+    "termo": "PROJETOR ANIMAL OU SUBUMANO",
+    "grade": "PROJETOR-ANIMAL-OU-SUBUMANO",
+    "formato": "(8-6-2-8)",
+    "palavra_unica": false,
+    "definicao": "ser que se encontra evolutivamente abaixo do nível humano e que projeta a sua consciência em evolução do seu corpo celular ou físico."
+  },
+  {
+    "termo": "UNIÃO INTERPESSOAL",
+    "grade": "UNIAO-INTERPESSOAL",
+    "formato": "(5-12)",
+    "palavra_unica": false,
+    "definicao": "ato ou efeito da junção ou ligação de duas pessoas, na maioria dos casos de sexos diferentes, capazes e habilitadas, em geral com legitimação civil e/ou"
+  },
+  {
+    "termo": "EREÇÃO",
+    "grade": "ERECAO",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "condição de distensão, alongamento e rigidez do pênis (no homem), ou do clitóris (na mulher), pelo afluxo de sangue aos corpos cavernosos desses órgãos."
+  },
+  {
+    "termo": "CEGUEIRA",
+    "grade": "CEGUEIRA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "condição que afeta uma pessoa que seja totalmente desprovida de visão física e sem qualquer percepção de luz."
+  },
+  {
+    "termo": "DOENÇA",
+    "grade": "DOENCA",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "incapacidade dos mecanismos de adaptação de um organismo para neutralizar convenientemente os estímulos a solicitações a que está sujeito, resultando em transtorno de função ou estrutura de qualquer parte, órgão ou sistema do organismo; falta ou perturbação da saúde; alteração ou desvio, crônico ou agudo, do estado fisiológico em uma ou em várias partes, órgãos ou sistemas do corpo humano; reação a uma lesão, moléstia ou"
+  },
+  {
+    "termo": "CIRURGIA",
+    "grade": "CIRURGIA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "ramo da Medicina e da Odontologia que trata as enfermidades ou acidentes, totalmente ou em parte, por procedimentos manuais e operativos."
+  },
+  {
+    "termo": "PESSOA MUTILADA",
+    "grade": "PESSOA-MUTILADA",
+    "formato": "(6-8)",
+    "palavra_unica": false,
+    "definicao": "quem passou pelo teste de paciência e coragem de ter amputada uma parte do corpo humano, ou mesmo um ou mais membros físicos, através de acidente ou operação cirúrgica que tenha cortado circularmente o membro pela continuidade do osso ou"
+  },
+  {
+    "termo": "PESSOA HEMIPLÉGICA",
+    "grade": "PESSOA-HEMIPLEGICA",
+    "formato": "(6-11)",
+    "palavra_unica": false,
+    "definicao": "aquela portadora de paralisia de um lado do corpo humano."
+  },
+  {
+    "termo": "DROGA PROJETIVA",
+    "grade": "DROGA-PROJETIVA",
+    "formato": "(5-9)",
+    "palavra_unica": false,
+    "definicao": "medicamento (ou substância intoxicante, entorpecente, alucinógena, psicomimética, faneropsíquica, fanerotímica, psicodélica, excitante, expansora do inconsciente) utilizado com a finalidade de alterar transitoriamente o estado da consciência intrafísica, através de prática sistemática destinada a modificar a química do corpo humano e que, para alguns pesquisadores, pode ser tido como projeciogênico."
+  },
+  {
+    "termo": "CONTÁGIO PSICOLÓGICO",
+    "grade": "CONTAGIO-PSICOLOGICO",
+    "formato": "(8-11)",
+    "palavra_unica": false,
+    "definicao": "transmissão de atitude de um indivíduo a outro por influência mental, instinto de imitação ou contato psicológico imediato, direto."
+  },
+  {
+    "termo": "IOGA",
+    "grade": "IOGA",
+    "formato": "(4)",
+    "palavra_unica": true,
+    "definicao": "sistema integrado de autodisciplina e controle físico e mental que tem como objetivo a iluminação, a liberação e a auto-realização, a fim de transcender todo o universo manifestado e voltar às origens da própria vida consciencial."
+  },
+  {
+    "termo": "INSTITUIÇÃO TOTAL",
+    "grade": "INSTITUICAO-TOTAL",
+    "formato": "(11-5)",
+    "palavra_unica": false,
+    "definicao": "local de residência e trabalho onde grande número de indivíduos com situação semelhante, separados da sociedade mais ampla por um considerável período de tempo, levam uma vida fechada e formalmente administrada."
+  },
+  {
+    "termo": "MOVIMENTO PESSOAL",
+    "grade": "MOVIMENTO-PESSOAL",
+    "formato": "(9-7)",
+    "palavra_unica": false,
+    "definicao": "ato ou processo de a pessoa mover-se ou mudar de posição"
+  },
+  {
+    "termo": "ESPORTE",
+    "grade": "ESPORTE",
+    "formato": "(7)",
+    "palavra_unica": true,
+    "definicao": "conjunto de exercícios físicos praticados com método."
+  },
+  {
+    "termo": "GUERRA",
+    "grade": "GUERRA",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "conflito armado declarado entre Estados soberanos ou poderes beligerantes, seja entre nações ou entre partidos do mesmo povo."
+  },
+  {
+    "termo": "ESPIONAGEM PROJETIVA",
+    "grade": "ESPIONAGEM-PROJETIVA",
+    "formato": "(10-9)",
+    "palavra_unica": false,
+    "definicao": "ato de espreitar, investigar e recolher informações na qualidade de projetor(a)-espião, intrafísico, projetado."
+  },
+  {
+    "termo": "ARTE",
+    "grade": "ARTE",
+    "formato": "(4)",
+    "palavra_unica": true,
+    "definicao": "atividade que supõe a criação de sensações ou de estados de consciência, em geral de caráter estético, mas carregados de vivência íntima e profunda, podendo suscitar em"
+  },
+  {
+    "termo": "TEATRO",
+    "grade": "TEATRO",
+    "formato": "(6)",
+    "palavra_unica": true,
+    "definicao": "arte de representar a vida, os costumes e o homem (mulher) em si."
+  },
+  {
+    "termo": "ARTE CINEMATOGRÁFICA",
+    "grade": "ARTE-CINEMATOGRAFICA",
+    "formato": "(4-15)",
+    "palavra_unica": false,
+    "definicao": "conjunto de métodos e processos empregados para registrar e projetar fotograficamente cenas animadas ou em movimento usadas em casas de cinema, emissoras de tevê, aparelho de videocassetes e outros tipos de instrumentos."
+  },
+  {
+    "termo": "NAFOLOGIA",
+    "grade": "NAFOLOGIA",
+    "formato": "(9)",
+    "palavra_unica": true,
+    "definicao": "ramo da Ciência que estuda, lida e examina os fenômenos e acontecimentos que dizem existir ou que aconteceram, mas para os quais não existe explicação científica, ou seja, todos os tipos de naturalia, incluindo pseudociências (deviant sciences) e campos diversos tais como a alquimia, a astrologia, o cabalismo, a feitiçaria, a magia, a numerologia, a possessão, a superstição, e a Ufologia ou Navexologia."
+  },
+  {
+    "termo": "FENÔMENO THETA",
+    "grade": "FENOMENO-THETA",
+    "formato": "(8-5)",
+    "palavra_unica": false,
+    "definicao": "aquele que diz respeito à sobrevivência da personalidade ou à continuação da consciência após a morte biológica ou do corpo humano."
+  },
+  {
+    "termo": "CONSCIENCIOGRAMA",
+    "grade": "CONSCIENCIOGRAMA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "sistema de avaliação do fluxo evolutivo da consciência, ou princípio inteligente, estabelecido a partir da autoconscientização sobre a lucidez do próprio ego (holomaturidade consciencial)."
+  },
+  {
+    "termo": "CONSCIÊNCIA LIVRE",
+    "grade": "CONSCIENCIA-LIVRE",
+    "formato": "(11-5)",
+    "palavra_unica": false,
+    "definicao": "centro consciencial maduro de irradiação energética, livre de matéria, forma e espaço, e do ciclo das seriéxis em corpos perecíveis, despojado do psicossoma, que vive tão-somente de mentalsoma isolado."
+  },
+  {
+    "termo": "AUTOCOMBUSTÃO VOLUNTÁRIA",
+    "grade": "AUTOCOMBUSTAO-VOLUNTARIA",
+    "formato": "(13-10)",
+    "palavra_unica": false,
+    "definicao": "ato de a conscin fazer funcionar a chama interna real de fogo, ou energia psicofísica, queimando e reduzindo a cinzas, o corpo humano."
+  },
+  {
+    "termo": "FIXADOR PSICOFISIOLÓGICO",
+    "grade": "FIXADOR-PSICOFISIOLOGICO",
+    "formato": "(7-16)",
+    "palavra_unica": false,
+    "definicao": "elemento psicológico e/ou físico que mantém a consciência do projetor (ou projetora) avançado, ligada ou interessada na vida humana, fazendo a profilaxia consciencial contra a sua alienação quanto à necessária experiência física na Terra."
+  },
+  {
+    "termo": "LOCALIZAÇÃO CONSCIENCIAL",
+    "grade": "LOCALIZACAO-CONSCIENCIAL",
+    "formato": "(11-12)",
+    "palavra_unica": false,
+    "definicao": "estado ou condição onde a consciência fixa, concentra ou centraliza temporariamente, o seu foco, fulcro, sede de atuação ou o locus das suas faculdades de percepção, em uma determinada oportunidade ou momento evolutivo."
+  },
+  {
+    "termo": "ESTADO PROJETIVO",
+    "grade": "ESTADO-PROJETIVO",
+    "formato": "(6-9)",
+    "palavra_unica": false,
+    "definicao": "conjunto das condições em que permanece o organismo humano durante todo o período em que se desenvolve o fenômeno da projeção lúcida da consciência"
+  },
+  {
+    "termo": "PESQUISA DE OPINIÃO",
+    "grade": "PESQUISA-DE-OPINIAO",
+    "formato": "(8-2-7)",
+    "palavra_unica": false,
+    "definicao": "levantamento para se descobrir a opinião pública, nascida da experiência pessoal de um universo através da seleção aleatória da amostra, partindo do princípio de que toda amostra contém, em miniatura, todo o seu universo."
+  },
+  {
+    "termo": "CASO DE PROJEÇÃO CONSCIENTE",
+    "grade": "CASO-DE-PROJECAO-CONSCIENTE",
+    "formato": "(4-2-8-10)",
+    "palavra_unica": false,
+    "definicao": "exemplar da casuística projeciológica com relato de experiência da consciência fora do corpo humano, seja espontânea ou induzida."
+  },
+  {
+    "termo": "INSTRUMENTO PROJETIVO",
+    "grade": "INSTRUMENTO-PROJETIVO",
+    "formato": "(11-9)",
+    "palavra_unica": false,
+    "definicao": "agente mecânico, elétrico ou eletrônico, todo e qualquer órgão, utensílio, ferramenta, máquina ou aparelho que serve para produzir um certo trabalho destinado a detectar aspectos específicos do fenômeno da projeção consciente."
+  },
+  {
+    "termo": "HIPÓTESE",
+    "grade": "HIPOTESE",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "suposição duvidosa, porém não improvável, relativa a fenômenos naturais ou parapsíquicos, pela qual se antecipa um conhecimento, e que poderá ser posteriormente confirmada direta ou indiretamente."
+  },
+  {
+    "termo": "HIPÓTESE DO CORPO IMAGINÁRIO",
+    "grade": "HIPOTESE-DO-CORPO-IMAGINARIO",
+    "formato": "(8-2-5-10)",
+    "palavra_unica": false,
+    "definicao": "hipótese parapsíquica recente para explicar as projeções da consciência lúcida fundamentada na premissa de que o segundo corpo da consciência não seria real, mas simples fruto da imaginação."
+  },
+  {
+    "termo": "INCONSCIENTE",
+    "grade": "INCONSCIENTE",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "conjunto dos conteúdos não presentes no campo atual da consciência, processos e fatos psíquicos que atuam sobre a conduta do indivíduo, mas escapam ao âmbito da consciência e não podem ser trazidos a esta por nenhum esforço da vontade ou da memória, aflorando, entretanto, nos sonhos, nos atos falhos, nos estados neuróticos ou"
+  },
+  {
+    "termo": "SÉRIE HARMÔNICA",
+    "grade": "SERIE-HARMONICA",
+    "formato": "(5-9)",
+    "palavra_unica": false,
+    "definicao": "seqüência infinita de tons que surge de uma oscilação estacionária fundamental, originada de oscilações elétricas, sons ou outras."
+  },
+  {
+    "termo": "BIBLIOGRAFIA",
+    "grade": "BIBLIOGRAFIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "processo bibliológico, arquivológico e processual de avaliação e estudo dos textos impressos (ou cibernéticos), com vistas à elaboração de repertórios gerais ou especializados, e que compreende as fases de pesquisa, transcrição, descrição e classificação."
+  },
+  {
+    "termo": "ANDROSSOMÁTICA",
+    "grade": "ANDROSSOMATICA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o soma, especificamente quanto ao sexo masculino, ou ao androssoma, e suas relações com a consciência humana (conscin). É um subcampo científico da Sexossomática."
+  },
+  {
+    "termo": "ASSISTENCIOLOGIA",
+    "grade": "ASSISTENCIOLOGIA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as técnicas de amparo e auxílio interconsciencial, notadamente no que se refere aos seus efeitos para a consciência considerada “inteira”, holossomática e multimilenar com vistas à holomaturidade, um trabalho de solidariedade lúcida entre as consciências no caminho para a megafraternidade. É um subcampo científico da Conviviologia."
+  },
+  {
+    "termo": "COMUNICOLOGIA",
+    "grade": "COMUNICOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a comunicabilidade da consciência de todas as naturezas e formas, inclusive a comunicação interconsciencial entre as dimensões conscienciais, considerando a projetabilidade consciencial lúcida e as abordagens da consciência “inteira”. É um subcampo científico da Experimentologia."
+  },
+  {
+    "termo": "CONSCIENCIOCENTROLOGIA",
+    "grade": "CONSCIENCIOCENTROLOGIA",
+    "formato": "(22)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a filosofia social centralizadora dos seus objetivos na consciência em si, e em sua evolução, através da criação e manutenção da instituição conscienciocêntrica ao modo de uma cooperativa consciencial, dentro da Socin Conscienciológica, com bases nos vínculos empregatício e consciencial das conscins. É um subcampo científico da Parassociologia."
+  },
+  {
+    "termo": "CONSCIENCIOMETRIA",
+    "grade": "CONSCIENCIOMETRIA",
+    "formato": "(17)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as medidas conscienciológicas, ou da consciência, através dos recursos e métodos oferecidos pela abordagem da consciência “inteira”, capazes de assentar as bases possíveis da matematização da consciência, por exemplo, o conscienciograma. É um subcampo científico da Holomaturologia."
+  },
+  {
+    "termo": "CONSCIENCIOTERAPIA",
+    "grade": "CONSCIENCIOTERAPIA",
+    "formato": "(18)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o tratamento, alívio e remissão de distúrbios da consciência, executados através dos recursos e técnicas derivados da abordagem da consciência “inteira”, em suas patologias e parapatologias. É um subcampo científico da Experimentologia."
+  },
+  {
+    "termo": "CONVIVIOLOGIA",
+    "grade": "CONVIVIOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a comunicabilidade consciencial no que diz respeito à dinâmica das interrelações que se estabelecem entre as consciências ou princípios conscienciais que coexistem em qualquer dimensão e suas conseqüências holocármicas e evolutivas. É um subcampo científico da Comunicologia."
+  },
+  {
+    "termo": "COSMOCONSCIENCIOLOGIA",
+    "grade": "COSMOCONSCIENCIOLOGIA",
+    "formato": "(21)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a expansão da consciência, ou o fenômeno da cosmoconsciência, através do mentalsoma. É um subcampo científico da Parapercepciologia."
+  },
+  {
+    "termo": "COSMANÁLISE",
+    "grade": "COSMANALISE",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a aplicação prática do cosmograma ou a planilha técnica para a determinação valorativa das realidades do Universo, filtradas pelos princípios multidimensionais da Conscienciologia, através da associação máxima de idéias (visão de conjunto), a partir dos fatos (Fenomenologia) que alcançam e envolvem o holopensene da personalidade humana auto e heterocrítica. É um subcampo científico da Comunicologia."
+  },
+  {
+    "termo": "DESPERTOLOGIA",
+    "grade": "DESPERTOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a desperticidade ou a qualidade consciencial, evolutiva, do ser humano desperto, que não mais padece com os assédios interconscienciais patológicos e todas as conseqüências evolutivas prejudiciais dessa condição incômoda. É um subcampo científico da Conscienciometria (Holomaturologia)."
+  },
+  {
+    "termo": "DESSOMÁTICA",
+    "grade": "DESSOMATICA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda os contextos físicos da dessoma (morte biológica) e os contextos conscienciais, psicológicos, sociais, médico-legais e multidimensionais relacionados com a desativação do soma (corpo humano), bem como a segunda e a terceira dessomas e suas conseqüências. É um subcampo científico da Intrafisicologia."
+  },
+  {
+    "termo": "EGOCARMOLOGIA",
+    "grade": "EGOCARMOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as relações ou princípios de causa e efeito atuantes na evolução da consciência quando centrados exclusivamente no ego em si. É um subcampo científico da Holocarmologia."
+  },
+  {
+    "termo": "EVOLUCIOLOGIA",
+    "grade": "EVOLUCIOLOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a evolução da consciência abordada de modo integral, holossomático, multiexistencial, multidimensional, em alto nível, matéria específica do orientador evolutivo ou evoluciólogo. É um subcampo científico da Pensenologia."
+  },
+  {
+    "termo": "EXPERIMENTOLOGIA",
+    "grade": "EXPERIMENTOLOGIA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda os experimentos evolutivos da consciência em todas as suas formas e categorias. É um subcampo científico da Evoluciologia."
+  },
+  {
+    "termo": "EXTRAFISICOLOGIA",
+    "grade": "EXTRAFISICOLOGIA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as relações e vivências da consciência intrafísica (conscin) nas outras dimensões, além da intrafisicalidade. É um subcampo científico da Holorressomática."
+  },
+  {
+    "termo": "GINOSSOMÁTICA",
+    "grade": "GINOSSOMATICA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o soma, especificamente quanto ao sexo feminino, ou ao ginossoma, e suas relações com a consciência humana (conscin). É um subcampo científico da Sexossomática."
+  },
+  {
+    "termo": "GRUPOCARMOLOGIA",
+    "grade": "GRUPOCARMOLOGIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as relações ou princípios de causa e efeito atuantes na evolução da consciência quando centrados no grupo evolutivo. É um subcampo científico da Holocarmologia."
+  },
+  {
+    "termo": "HOLOCARMOLOGIA",
+    "grade": "HOLOCARMOLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a conta corrente holocármica da consciência em evolução, abarcando a egocarmalidade, a grupocarmalidade e a policarmalidade. É um subcampo científico da Evoluciologia."
+  },
+  {
+    "termo": "HOLOCHACRALOGIA",
+    "grade": "HOLOCHACRALOGIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a qualidade das manifestações da consciência humana (conscin) derivadas do holochacra ou o paracorpo energético. É um subcampo científico da Holossomática."
+  },
+  {
+    "termo": "HOLOMATUROLOGIA",
+    "grade": "HOLOMATUROLOGIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a holomaturidade da consciência humana, ou maturidade integral, biológica, psicológica (mental) e multidimensional ou holossomática, em todas as suas formas de manifestações e suas conseqüências evolutivas. É um subcampo científico da Evoluciologia."
+  },
+  {
+    "termo": "HOLORRESSOMÁTICA",
+    "grade": "HOLORRESSOMATICA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a serialidade existencial e os ciclos evolutivos multiexistenciais ou as ressomas intrafísicas sucessivas, e suas implicações e repercussões para a consciência humana, inclusive em relação às transmigrações interplanetárias. É um subcampo científico da Experimentologia."
+  },
+  {
+    "termo": "HOLOSSOMÁTICA",
+    "grade": "HOLOSSOMATICA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o holossoma, o conjunto dos veículos de manifestações, suas funções e aplicações pela consciência (conscin ou consciex). É um subcampo científico da Pensenologia."
+  },
+  {
+    "termo": "HOMEOSTÁTICA",
+    "grade": "HOMEOSTATICA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a teática da homeostase holossomática ou o estado integrado, hígido e harmônico do holossoma a fim de a conscin viver melhor e com eficiência maior na execução da sua proéxis. É um subcampo científico da Holossomática."
+  },
+  {
+    "termo": "INFOCOMUNICOLOGIA",
+    "grade": "INFOCOMUNICOLOGIA",
+    "formato": "(17)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a informática aplicada aos contextos de comunicação e da didática da consciência quando considerada “inteira”. É um subcampo científico da Parapedagogia."
+  },
+  {
+    "termo": "INTERMISSIOLOGIA",
+    "grade": "INTERMISSIOLOGIA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o período da intermissão da consciência em evolução, compreendido entre duas de suas vidas pessoais, dentro do seu ciclo evolutivo multiexistencial. É um subcampo científico da Extrafisicologia."
+  },
+  {
+    "termo": "INTRAFISICOLOGIA",
+    "grade": "INTRAFISICOLOGIA",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as relações e vivências da conscin nesta dimensão intrafísica ou humana. É um subcampo científico da Holorressomática."
+  },
+  {
+    "termo": "INVEXOLOGIA",
+    "grade": "INVEXOLOGIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a filosofia, a técnica e a prática da invéxis, a inversão existencial ou humana. É um subcampo científico da Intrafisicologia."
+  },
+  {
+    "termo": "MACROSSOMÁTICA",
+    "grade": "MACROSSOMATICA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o macrossoma, o soma fora-de-série adequado à execução de uma proéxis específica. É um subcampo científico da Somática."
+  },
+  {
+    "termo": "MENTALSOMÁTICA",
+    "grade": "MENTALSOMATICA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o mentalsoma, o paracorpo do discernimento, e suas conseqüências evolutivas para a consciência. É um subcampo científico da Holossomática."
+  },
+  {
+    "termo": "MNEMOSSOMÁTICA",
+    "grade": "MNEMOSSOMATICA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o soma especificamente em relação às memórias intrassomáticas a partir da memória cerebral ou biomemória básica para o homem e a mulher, até atingir a holomemória. É um subcampo científico da Mentalsomática."
+  },
+  {
+    "termo": "PARASSEPSIA",
+    "grade": "PARASSEPSIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a assepsia que transcende os recursos da intrafisicalidade, através do parapsiquismo. É um subcampo científico da Paracirurgia (Consciencioterapia)."
+  },
+  {
+    "termo": "PARABIOLOGIA",
+    "grade": "PARABIOLOGIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda os seres vivos, nas suas relações multidimensionais e multiveiculares. É um subcampo científico da Experimentologia."
+  },
+  {
+    "termo": "PARABOTÂNICA",
+    "grade": "PARABOTANICA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a manifestação dos princípios conscienciais na condição inicial de plantas, ou a paraflora. É um subcampo científico da Parabiologia."
+  },
+  {
+    "termo": "PARACICATRIZAÇÃO",
+    "grade": "PARACICATRIZACAO",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a cicatrização que transcende os recursos da intrafisicalidade, através do parapsiquismo. É um subcampo científico da Paracirurgia."
+  },
+  {
+    "termo": "PARACLÍNICA",
+    "grade": "PARACLINICA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a clínica ou o atendimento aos doentes além dos recursos da intrafisicalidade, através do parapsiquismo. É um subcampo científico da Consciencioterapia."
+  },
+  {
+    "termo": "PARACRONOLOGIA",
+    "grade": "PARACRONOLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a cronologia das manifestações das consciências além da intrafisicalidade, objetivando também as outras dimensões conscienciais, as holobiografias e a multidimensionalidade. É um subcampo científico da Holorressomática."
+  },
+  {
+    "termo": "PARAFENOMENOLOGIA",
+    "grade": "PARAFENOMENOLOGIA",
+    "formato": "(17)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as manifestações parapsíquicas da consciência humana, sejam de ordem subjetiva (intraconsciencial), ambivalente ou objetiva (perceptível ao meio externo), através da utilização do holossoma e da mobilização das energias conscienciais. É um subcampo científico da Parafisiologia."
+  },
+  {
+    "termo": "PARAGENÉTICA",
+    "grade": "PARAGENETICA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a Genética composta e integral, que abarca todas as heranças holossomáticas da consciência, através do psicossoma e do mentalsoma, dos retrossomas das vidas anteriores ao seu atual embrião humano na condição de conscin. É um subcampo científico da Psicossomática."
+  },
+  {
+    "termo": "PARAGEOGRAFIA",
+    "grade": "PARAGEOGRAFIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a descrição da paratroposfera, incluindo seus acidentes parageográficos e ambientais extrafísicos, e as relações entre este meio e a parapopulação (autóctone e/ou transiente). É um subcampo científico da Extrafisicologia."
+  },
+  {
+    "termo": "PARA-HEMOSTASIA",
+    "grade": "PARA-HEMOSTASIA",
+    "formato": "(4-10)",
+    "palavra_unica": false,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a hemostasia que transcende os recursos da intrafisicalidade, através do parapsiquismo. É um subcampo científico da Paracirurgia (Consciencioterapia)."
+  },
+  {
+    "termo": "PARA-HISTÓRIA",
+    "grade": "PARA-HISTORIA",
+    "formato": "(4-8)",
+    "palavra_unica": false,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a História da Consciência e do Cosmos, além da autobiografia da conscin, desta vida, e da História Humana, de modo multidimensional, através da extrafisicologia, das retrocognições e da projetabilidade consciencial lúcida. É um subcampo científico da Paracronologia."
+  },
+  {
+    "termo": "PARANEUROLOGIA",
+    "grade": "PARANEUROLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o paracérebro e suas relações com o cérebro físico, o Sistema Nervoso e os demais veículos do holossoma. É um subcampo científico da Psicossomática."
+  },
+  {
+    "termo": "PARAPEDAGOGIA",
+    "grade": "PARAPEDAGOGIA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a filosofia da educação e a pedagogia além dos recursos da intrafisicalidade, através da multidimensionalidade lúcida e da projetabilidade da consciência humana, e suas conseqüências na vida humana. É um subcampo científico da Comunicologia."
+  },
+  {
+    "termo": "PARAPERCEPCIOLOGIA",
+    "grade": "PARAPERCEPCIOLOGIA",
+    "formato": "(18)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as parapercepções da consciência, além das percepções adstritas ao corpo humano (soma), seus fenômenos e suas conseqüências evolutivas. É um subcampo científico da Parafenomenologia."
+  },
+  {
+    "termo": "PARAPROFILAXIA",
+    "grade": "PARAPROFILAXIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a profilaxia que transcende os limites da intrafisicologia, a fim de prevenir a consciência contra desacertos e inconveniências em todas as dimensões onde se manifesta. É um subcampo científico da Paraclínica (Consciencioterapia)."
+  },
+  {
+    "termo": "PARARREGENERAÇÃO",
+    "grade": "PARARREGENERACAO",
+    "formato": "(16)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a regeneração anatômica e/ou funcional dos veículos de manifestação da consciência, ou do holossoma, além do próprio corpo humano, onde se incluem a paracicatrização e as paratransfigurações. É um subcampo científico da Parafisiologia."
+  },
+  {
+    "termo": "PARASSEMIOLOGIA",
+    "grade": "PARASSEMIOLOGIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a investigação e identificação, além da intrafisicalidade, da parassintomatologia e dos parassinais dos distúrbios e parapatologias da consciência considerada “inteira”, holossomática, integral, através do parapsiquismo e da parapercepciologia. É um subcampo científico da Paraclínica."
+  },
+  {
+    "termo": "PARASSOCIOLOGIA",
+    "grade": "PARASSOCIOLOGIA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a filosofia, as técnicas e as práticas da Socin Conscienciológica e das Sociexes, ou Sociedades Extrafísicas das consciexes, e suas conseqüências na vida humana, extrafísica e projetiva. É um subcampo científico da Holorressomática."
+  },
+  {
+    "termo": "PARATECNOLOGIA",
+    "grade": "PARATECNOLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a tecnologia da consciência dentro das abordagens da consciência “inteira” e suas conseqüências, aplicando toda a metodologia específica para a ampliação do autoconhecimento da conscin, incluindo, aí, as técnicas projetivas em geral. É um subcampo científico da Extrafisicologia."
+  },
+  {
+    "termo": "PARATERAPÊUTICA",
+    "grade": "PARATERAPEUTICA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a terapêutica ou os tratamentos de doentes desenvolvidos pela consciencioterapia. É um subcampo científico da Paraclínica (Consciencioterapia)."
+  },
+  {
+    "termo": "PARAZOOLOGIA",
+    "grade": "PARAZOOLOGIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a manifestação dos princípios conscienciais na condição de animais subumanos, ou a parafauna. É um subcampo científico da Parabiologia."
+  },
+  {
+    "termo": "PENSENOLOGIA",
+    "grade": "PENSENOLOGIA",
+    "formato": "(12)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda os pensenes (pensamentos, sentimentos, energias), a pensenidade e os pensenedores da consciência, sua parafisiologia e sua parapatologia. A autopensenidade é o mecanismo da expressão incessante da consciência em todas as suas manifestações, em qualquer dimensão consciencial, sendo, em conseqüência, a _____ o conceito (teoria) e o substrato (prática) de fundamentação da Ciência Conscienciologia, uma área ainda (2002) não descoberta pelas Ciências Convencionais."
+  },
+  {
+    "termo": "POLICARMOLOGIA",
+    "grade": "POLICARMOLOGIA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as relações ou princípios de causa e efeito atuantes na evolução da consciência quando centrados no senso e vivência da maxifraternidade cósmica, além do egocarma e grupocarma. É um subcampo científico da Holocarmologia."
+  },
+  {
+    "termo": "PROEXOLOGIA",
+    "grade": "PROEXOLOGIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a programação existencial (proéxis) das conscins em geral e suas conseqüências evolutivas. É um subcampo científico da Intrafisicologia."
+  },
+  {
+    "termo": "PROJECIOCRÍTICA",
+    "grade": "PROJECIOCRITICA",
+    "formato": "(15)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a crítica projeciológica em geral, extremamente relevante dentro do paradigma consciencial. É um subcampo científico da Projeciologia."
+  },
+  {
+    "termo": "PSICOSSOMÁTICA",
+    "grade": "PSICOSSOMATICA",
+    "formato": "(14)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda as emoções da consciência, a partir do psicossoma, o paracorpo dos desejos. É um subcampo científico da Holossomática."
+  },
+  {
+    "termo": "RECEXOLOGIA",
+    "grade": "RECEXOLOGIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda a filosofia, a técnica e a prática da recéxis, ou reciclagem existencial, dentro da intrafisicalidade, que tem seu início pela recin ou a reciclagem intraconsciencial. É um subcampo científico da Intrafisicologia."
+  },
+  {
+    "termo": "RESSOMÁTICA",
+    "grade": "RESSOMATICA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o renascimento somático da consciex que passa para a condição temporária de conscin, ou sai da extrafisicalidade para a intrafisicalidade. É um subcampo científico da Intrafisicologia."
+  },
+  {
+    "termo": "SERENOLOGIA",
+    "grade": "SERENOLOGIA",
+    "formato": "(11)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o Homo sapiens serenissimus (Serenão ou Serenona), seus traços pessoais, suas características e conseqüências evolutivas. É um subcampo científico da Conscienciometria (Holomaturologia)."
+  },
+  {
+    "termo": "SEXOSSOMÁTICA",
+    "grade": "SEXOSSOMATICA",
+    "formato": "(13)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o soma especificamente quanto ao seu sexo, ou o sexossoma, e suas relações com a consciência humana (conscin), seja o homem ou a mulher. É um subcampo científico da Somática."
+  },
+  {
+    "termo": "SOMÁTICA",
+    "grade": "SOMATICA",
+    "formato": "(8)",
+    "palavra_unica": true,
+    "definicao": "A _____ é a especialidade da Conscienciologia que estuda o soma ou o corpo humano dentro do holossoma, ou em relação aos outros veículos de manifestação da consciência, em sua evolução multidimensional. É um subcampo científico da Holossomática."
+  }
+]
