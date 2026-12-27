@@ -7,47 +7,48 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .ws-grid { display: grid; gap: 2px; background: #cbd5e1; border: 2px solid #334155; border-radius: 6px; user-select: none; }
-    .ws-cell { aspect-ratio: 1/1; background: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; font-size: 13px; color: #0f172a; }
+    .ws-cell { aspect-ratio: 1/1; background: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; font-size: clamp(10px, 2.8vw, 14px); color: #0f172a; touch-action: manipulation; }
     .ws-cell.selected { background: #bfdbfe; color: #1e3a8a; }
     .ws-cell.found { background: #bbf7d0; color: #14532d; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
-  <header class="bg-white border-b border-slate-200 px-4 py-3 shadow-sm">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="text-xs font-semibold text-blue-700 hover:underline">← Portal</a>
-        <h1 class="text-lg font-bold">Caça-Palavras</h1>
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-4 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="flex items-center justify-between sm:justify-start gap-3">
+        <a href="index.html" class="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">← Portal</a>
+        <h1 class="text-base sm:text-lg font-bold">Caça-Palavras</h1>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="livroSelect" class="border border-slate-300 rounded-md px-2 py-1.5 text-xs bg-white"><option value="todos">Todos os livros</option></select>
-        <select id="modoSelect" class="border border-slate-300 rounded-md px-2 py-1.5 text-xs bg-white">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2 py-2 text-xs bg-white"><option value="todos">Todos os livros</option></select>
+        <select id="modoSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2 py-2 text-xs bg-white">
           <option value="termo">Mostrar termos</option>
           <option value="desafio">Desafio (só definições)</option>
         </select>
-        <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-md">
+        <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-md text-center touch-manipulation">
           Carregar JSON<input type="file" id="jsonFile" accept=".json" class="hidden" />
         </label>
-        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-1.5 rounded-md">Novo Jogo</button>
+        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-2 rounded-md touch-manipulation">Novo Jogo</button>
       </div>
     </div>
   </header>
-<div class="max-w-7xl w-full mx-auto px-4 pt-3">
-  <div class="bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-lg px-4 py-2 text-xs sm:text-sm">
-    <strong>Como jogar:</strong> Encontre os neologismos escondidos na grade (horizontal, vertical ou diagonal) clicando na <strong>primeira</strong> e na <strong>última letra</strong> da palavra. No modo <strong>Desafio</strong>, apenas as definições são exibidas para você descobrir o termo antes de procurá-lo.
+
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-4 pt-3">
+    <div class="bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-lg px-3.5 py-2 text-xs sm:text-sm leading-snug">
+      <strong>Como jogar:</strong> Encontre os neologismos escondidos (horizontal, vertical ou diagonal) tocando na <strong>primeira</strong> e na <strong>última letra</strong>. No modo <strong>Desafio</strong>, apenas as definições aparecem.
+    </div>
   </div>
-</div>
-  <main class="max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
     <section class="lg:col-span-7 flex flex-col items-center">
-      <div id="grid" class="ws-grid w-full max-w-[560px]"></div>
-      <p class="text-xs text-slate-500 mt-2">Clique na primeira e na última letra da palavra (horizontal, vertical ou diagonal).</p>
+      <div id="grid" class="ws-grid w-full max-w-[540px]"></div>
     </section>
-    <aside class="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-4 shadow-sm max-h-[560px] overflow-y-auto">
+    <aside class="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-3.5 shadow-sm max-h-[420px] sm:max-h-[540px] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Palavras para encontrar</h2>
         <span id="placar" class="text-xs font-bold text-emerald-700">0/0</span>
       </div>
-      <ul id="wordList" class="space-y-2 text-sm"></ul>
+      <ul id="wordList" class="space-y-2 text-xs sm:text-sm"></ul>
     </aside>
   </main>
 
@@ -63,45 +64,33 @@
       { termo: "AUTOPENSENE", definicao: "O pensene da própria consciência." }
     ];
     let acervo = {}, banco = [...FALLBACK];
-    const SIZE = 16;
+    const SIZE = 14;
     let matrix = [], targets = [], foundSet = new Set(), startCell = null;
-
     const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
 
     function atualizarBanco() {
       const id = document.getElementById("livroSelect").value;
       const lista = id === "todos" ? Object.values(acervo).flat() : (acervo[id] || []);
       const base = lista.length ? lista : FALLBACK;
-      banco = base.filter(v => {
-        const w = norm(v.grade || v.termo);
-        return w.length >= 4 && w.length <= 13;
-      });
+      banco = base.filter(v => { const w = norm(v.grade || v.termo); return w.length >= 4 && w.length <= 12; });
     }
 
     async function init() {
       try {
         const cat = await (await fetch("livros/index.json")).json();
         const sel = document.getElementById("livroSelect");
-        for (const l of cat) {
-          sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`;
-          acervo[l.id] = await (await fetch(l.arquivo)).json();
-        }
+        for (const l of cat) { sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`; acervo[l.id] = await (await fetch(l.arquivo)).json(); }
       } catch {}
-      atualizarBanco();
-      novoJogo();
+      atualizarBanco(); novoJogo();
     }
 
     document.getElementById("jsonFile").addEventListener("change", e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = ev => {
-        const id = "local_" + Date.now();
-        acervo[id] = JSON.parse(ev.target.result);
-        const sel = document.getElementById("livroSelect");
-        sel.innerHTML += `<option value="${id}">${f.name}</option>`;
-        sel.value = id;
-        atualizarBanco();
-        novoJogo();
+        const id = "local_" + Date.now(); acervo[id] = JSON.parse(ev.target.result);
+        const sel = document.getElementById("livroSelect"); sel.innerHTML += `<option value="${id}">${f.name}</option>`; sel.value = id;
+        atualizarBanco(); novoJogo();
       };
       r.readAsText(f, "utf-8");
     });
@@ -111,97 +100,61 @@
       targets = []; foundSet = new Set(); startCell = null;
       const pool = [...banco].sort(() => Math.random() - 0.5).slice(0, 30);
       const dirs = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]];
-
       for (const item of pool) {
         if (targets.length >= 8) break;
         const word = norm(item.grade || item.termo);
         if (targets.some(t => t.word === word)) continue;
         let placed = false;
-        for (let attempt = 0; attempt < 80 && !placed; attempt++) {
+        for (let a = 0; a < 80 && !placed; a++) {
           const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
           const r0 = Math.floor(Math.random() * SIZE), c0 = Math.floor(Math.random() * SIZE);
-          const rEnd = r0 + dr * (word.length - 1), cEnd = c0 + dc * (word.length - 1);
-          if (rEnd < 0 || rEnd >= SIZE || cEnd < 0 || cEnd >= SIZE) continue;
+          const rE = r0 + dr * (word.length - 1), cE = c0 + dc * (word.length - 1);
+          if (rE < 0 || rE >= SIZE || cE < 0 || cE >= SIZE) continue;
           let ok = true;
-          for (let i = 0; i < word.length; i++) {
-            const cur = matrix[r0 + dr*i][c0 + dc*i];
-            if (cur && cur !== word[i]) { ok = false; break; }
-          }
+          for (let i = 0; i < word.length; i++) { const cur = matrix[r0 + dr*i][c0 + dc*i]; if (cur && cur !== word[i]) { ok = false; break; } }
           if (ok) {
             const cells = [];
-            for (let i = 0; i < word.length; i++) {
-              const r = r0 + dr*i, c = c0 + dc*i;
-              matrix[r][c] = word[i];
-              cells.push(`${r},${c}`);
-            }
-            targets.push({ word, termo: item.termo, definicao: item.definicao, cells });
-            placed = true;
+            for (let i = 0; i < word.length; i++) { const r = r0 + dr*i, c = c0 + dc*i; matrix[r][c] = word[i]; cells.push(`${r},${c}`); }
+            targets.push({ word, termo: item.termo, definicao: item.definicao, cells }); placed = true;
           }
         }
       }
-
       const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-      for (let r = 0; r < SIZE; r++)
-        for (let c = 0; c < SIZE; c++)
-          if (!matrix[r][c]) matrix[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
-
+      for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) if (!matrix[r][c]) matrix[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
       render();
     }
 
     function render() {
-      const g = document.getElementById("grid");
-      g.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`;
-      g.innerHTML = "";
-      for (let r = 0; r < SIZE; r++) {
-        for (let c = 0; c < SIZE; c++) {
-          const d = document.createElement("div");
-          d.className = "ws-cell";
-          d.dataset.key = `${r},${c}`;
-          d.textContent = matrix[r][c];
-          d.addEventListener("click", () => clicarCelula(r, c, d));
-          g.appendChild(d);
-        }
+      const g = document.getElementById("grid"); g.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`; g.innerHTML = "";
+      for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+        const d = document.createElement("div"); d.className = "ws-cell"; d.dataset.key = `${r},${c}`; d.textContent = matrix[r][c];
+        d.addEventListener("click", () => clicar(r, c, d)); g.appendChild(d);
       }
       renderLista();
     }
 
     function renderLista() {
-      const modo = document.getElementById("modoSelect").value;
-      const ul = document.getElementById("wordList");
-      ul.innerHTML = "";
+      const modo = document.getElementById("modoSelect").value, ul = document.getElementById("wordList"); ul.innerHTML = "";
       targets.forEach(t => {
-        const achou = foundSet.has(t.word);
-        const li = document.createElement("li");
+        const achou = foundSet.has(t.word), li = document.createElement("li");
         li.className = `p-2 rounded border text-xs ${achou ? "bg-emerald-50 border-emerald-200 line-through text-emerald-800" : "bg-slate-50 border-slate-200"}`;
-        li.innerHTML = modo === "termo" || achou
-          ? `<strong>${t.termo}</strong><div class="text-slate-500 mt-0.5">${t.definicao}</div>`
-          : `<span>${t.definicao}</span>`;
+        li.innerHTML = modo === "termo" || achou ? `<strong>${t.termo}</strong><div class="text-slate-500 mt-0.5">${t.definicao}</div>` : `<span>${t.definicao}</span>`;
         ul.appendChild(li);
       });
       document.getElementById("placar").textContent = `${foundSet.size}/${targets.length}`;
     }
 
-    function clicarCelula(r, c, el) {
-      if (!startCell) {
-        startCell = { r, c };
-        el.classList.add("selected");
-        return;
-      }
+    function clicar(r, c, el) {
+      if (!startCell) { startCell = { r, c }; el.classList.add("selected"); return; }
       const dr = Math.sign(r - startCell.r), dc = Math.sign(c - startCell.c);
       const len = Math.max(Math.abs(r - startCell.r), Math.abs(c - startCell.c)) + 1;
       document.querySelectorAll(".ws-cell.selected").forEach(x => x.classList.remove("selected"));
-
-      if ((Math.abs(r - startCell.r) === 0 || Math.abs(c - startCell.c) === 0 || Math.abs(r - startCell.r) === Math.abs(c - startCell.c))) {
-        const keys = [];
-        for (let i = 0; i < len; i++) keys.push(`${startCell.r + dr*i},${startCell.c + dc*i}`);
+      if (Math.abs(r - startCell.r) === 0 || Math.abs(c - startCell.c) === 0 || Math.abs(r - startCell.r) === Math.abs(c - startCell.c)) {
+        const keys = []; for (let i = 0; i < len; i++) keys.push(`${startCell.r + dr*i},${startCell.c + dc*i}`);
         const str = keys.map(k => { const [rr, cc] = k.split(","); return matrix[+rr][+cc]; }).join("");
         const rev = str.split("").reverse().join("");
         const match = targets.find(t => !foundSet.has(t.word) && (t.word === str || t.word === rev));
-        if (match) {
-          foundSet.add(match.word);
-          match.cells.forEach(k => document.querySelector(`.ws-cell[data-key="${k}"]`)?.classList.add("found"));
-          renderLista();
-        }
+        if (match) { foundSet.add(match.word); match.cells.forEach(k => document.querySelector(`.ws-cell[data-key="${k}"]`)?.classList.add("found")); renderLista(); }
       }
       startCell = null;
     }
