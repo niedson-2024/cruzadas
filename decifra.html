@@ -7,59 +7,38 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
-
-  <!-- Cabeçalho responsivo -->
   <header class="bg-white border-b border-slate-200 px-3 sm:px-4 py-3 shadow-sm">
     <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <div class="flex items-center justify-between sm:justify-start gap-3">
         <a href="index.html" class="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">← Portal</a>
         <h1 class="text-base sm:text-lg font-bold tracking-tight">Decifra Neologismo</h1>
       </div>
-
       <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2.5 py-2 text-xs bg-white w-full sm:w-auto sm:max-w-[200px]">
-          <option value="todos">Todos os livros</option>
-        </select>
-
-        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-md text-center transition">
-          Carregar JSON
-          <input type="file" id="jsonFile" accept=".json" class="hidden" />
+        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2.5 py-2 text-xs bg-white w-full sm:w-auto sm:max-w-[200px]"><option value="todos">Todos os livros</option></select>
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-md text-center transition touch-manipulation">
+          Carregar JSON<input type="file" id="jsonFile" accept=".json" class="hidden" />
         </label>
-
-        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-2 rounded-md transition">
-          Próximo
-        </button>
+        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-2 rounded-md transition touch-manipulation">Próximo</button>
       </div>
     </div>
   </header>
 
-  <!-- Como jogar -->
   <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 pt-3">
     <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-lg px-3.5 py-2 text-xs sm:text-sm leading-snug">
       <strong>Como jogar:</strong> Leia a definição e observe o formato de letras. Toque nas letras do teclado abaixo para desvendar o neologismo antes que as <strong>6 tentativas</strong> acabem.
     </div>
   </div>
 
-  <!-- Área Principal -->
   <main class="max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col items-center gap-4">
     <div class="w-full bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm text-center">
       <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold mb-3">
-        <span id="vidas" class="text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
-          Tentativas restantes: 6
-        </span>
+        <span id="vidas" class="text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Tentativas restantes: 6</span>
         <span id="formato" class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full"></span>
       </div>
-
       <p id="dica" class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5 px-1"></p>
-
-      <!-- Letras da palavra -->
       <div id="palavraDisplay" class="flex flex-wrap justify-center gap-1 sm:gap-1.5 mb-4"></div>
-
-      <!-- Status / Resultado -->
       <div id="status" class="text-sm font-bold min-h-[24px]"></div>
     </div>
-
-    <!-- Teclado virtual adaptado para toque no celular -->
     <div id="teclado" class="grid grid-cols-7 sm:grid-cols-9 gap-1.5 sm:gap-2 w-full max-w-xl pb-4"></div>
   </main>
 
@@ -69,11 +48,8 @@
       { termo: "AMBIENTEX", grade: "AMBIENTEX", formato: "(9)", definicao: "O _____ é o local onde a conscin projetada se manifesta fora do corpo humano." },
       { termo: "ALCOVA BLINDADA", grade: "ALCOVA-BLINDADA", formato: "(6-8)", definicao: "A _____ é o local intrafísico-extrafísico tratado energeticamente." }
     ];
-
-    let acervo = {}, banco = [...FALLBACK];
-    let atual = null, palavra = "", certas = new Set(), erradas = new Set(), fim = false;
-    const MAX_ERROS = 6;
-    const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+    let acervo = {}, banco = [...FALLBACK], atual = null, palavra = "", certas = new Set(), erradas = new Set(), fim = false;
+    const MAX_ERROS = 6, norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 
     function atualizarBanco() {
       const id = document.getElementById("livroSelect").value;
@@ -85,30 +61,18 @@
       try {
         const cat = await (await fetch("livros/index.json")).json();
         const sel = document.getElementById("livroSelect");
-        for (const l of cat) {
-          sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`;
-          acervo[l.id] = await (await fetch(l.arquivo)).json();
-        }
+        for (const l of cat) { sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`; acervo[l.id] = await (await fetch(l.arquivo)).json(); }
       } catch {}
-      atualizarBanco();
-      novoJogo();
+      atualizarBanco(); novoJogo();
     }
 
     document.getElementById("jsonFile").addEventListener("change", e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = ev => {
-        try {
-          const id = "local_" + Date.now();
-          acervo[id] = JSON.parse(ev.target.result);
-          const sel = document.getElementById("livroSelect");
-          sel.innerHTML += `<option value="${id}">${f.name}</option>`;
-          sel.value = id;
-          atualizarBanco();
-          novoJogo();
-        } catch (err) {
-          alert("Erro ao ler o arquivo JSON: " + err.message);
-        }
+        const id = "local_" + Date.now(); acervo[id] = JSON.parse(ev.target.result);
+        const sel = document.getElementById("livroSelect"); sel.innerHTML += `<option value="${id}">${f.name}</option>`; sel.value = id;
+        atualizarBanco(); novoJogo();
       };
       r.readAsText(f, "utf-8");
     });
@@ -116,9 +80,7 @@
     function novoJogo() {
       atual = banco[Math.floor(Math.random() * banco.length)];
       palavra = norm(atual.grade || atual.termo).replace(/\s+/g, "-");
-      certas = new Set();
-      erradas = new Set();
-      fim = false;
+      certas = new Set(); erradas = new Set(); fim = false;
       document.getElementById("dica").textContent = atual.definicao;
       document.getElementById("formato").textContent = atual.formato || "";
       document.getElementById("status").textContent = "";
@@ -126,64 +88,39 @@
     }
 
     function render() {
-      const restantes = MAX_ERROS - erradas.size;
-      const vidasEl = document.getElementById("vidas");
-      vidasEl.textContent = `Tentativas restantes: ${restantes}`;
-      vidasEl.className = restantes <= 2
-        ? "text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full"
-        : "text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full";
+      const rest = MAX_ERROS - erradas.size;
+      const vEl = document.getElementById("vidas");
+      vEl.textContent = `Tentativas restantes: ${rest}`;
+      vEl.className = rest <= 2 ? "text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full" : "text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full";
 
-      const disp = document.getElementById("palavraDisplay");
-      disp.innerHTML = "";
+      const disp = document.getElementById("palavraDisplay"); disp.innerHTML = "";
       for (const ch of palavra) {
         const sp = document.createElement("span");
-        if (ch === "-") {
-          sp.className = "w-3 sm:w-5 h-8 sm:h-10 flex items-center justify-center font-bold text-slate-400 text-sm sm:text-base";
-          sp.textContent = "–";
-        } else {
-          const mostrar = certas.has(ch) || fim;
-          sp.className = `w-6 h-8 sm:w-8 sm:h-10 border-b-2 flex items-center justify-center font-bold text-sm sm:text-base ${
-            mostrar ? "border-blue-600 text-slate-900" : "border-slate-400 text-transparent"
-          }`;
-          sp.textContent = mostrar ? ch : "_";
+        if (ch === "-") { sp.className = "w-3 sm:w-5 h-8 sm:h-10 flex items-center justify-center font-bold text-slate-400"; sp.textContent = "–"; }
+        else {
+          const m = certas.has(ch) || fim;
+          sp.className = `w-6 h-8 sm:w-8 sm:h-10 border-b-2 flex items-center justify-center font-bold text-sm sm:text-base ${m ? "border-blue-600 text-slate-900" : "border-slate-400 text-transparent"}`;
+          sp.textContent = m ? ch : "_";
         }
         disp.appendChild(sp);
       }
 
-      const tec = document.getElementById("teclado");
-      tec.innerHTML = "";
+      const tec = document.getElementById("teclado"); tec.innerHTML = "";
       "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(l => {
         const b = document.createElement("button");
-        const usada = certas.has(l) || erradas.has(l);
-        b.disabled = usada || fim;
-        b.className = `min-h-[42px] py-2 rounded-lg font-bold text-xs sm:text-sm border transition touch-manipulation ${
-          certas.has(l) ? "bg-emerald-600 text-white border-emerald-700" :
-          erradas.has(l) ? "bg-slate-200 text-slate-400 border-slate-300" :
-          "bg-white hover:bg-blue-50 active:bg-blue-100 border-slate-300 text-slate-800 shadow-sm"
-        }`;
-        b.textContent = l;
-        b.addEventListener("click", () => tentar(l));
-        tec.appendChild(b);
+        b.disabled = certas.has(l) || erradas.has(l) || fim;
+        b.className = `min-h-[42px] py-2 rounded-lg font-bold text-xs sm:text-sm border transition touch-manipulation ${certas.has(l) ? "bg-emerald-600 text-white border-emerald-700" : erradas.has(l) ? "bg-slate-200 text-slate-400 border-slate-300" : "bg-white hover:bg-blue-50 active:bg-blue-100 border-slate-300 text-slate-800 shadow-sm"}`;
+        b.textContent = l; b.addEventListener("click", () => tentar(l)); tec.appendChild(b);
       });
     }
 
     function tentar(l) {
       if (fim) return;
-      if (palavra.includes(l)) certas.add(l);
-      else erradas.add(l);
-
-      const venceu = [...palavra].every(ch => ch === "-" || certas.has(ch));
-      const perdeu = erradas.size >= MAX_ERROS;
+      if (palavra.includes(l)) certas.add(l); else erradas.add(l);
+      const venceu = [...palavra].every(ch => ch === "-" || certas.has(ch)), perdeu = erradas.size >= MAX_ERROS;
       const st = document.getElementById("status");
-      if (venceu) {
-        fim = true;
-        st.className = "text-sm font-bold text-emerald-700";
-        st.textContent = `Acertou! Termo: ${atual.termo}`;
-      } else if (perdeu) {
-        fim = true;
-        st.className = "text-sm font-bold text-rose-700";
-        st.textContent = `Fim de jogo! A resposta era: ${atual.termo}`;
-      }
+      if (venceu) { fim = true; st.className = "text-sm font-bold text-emerald-700"; st.textContent = `Acertou! Termo: ${atual.termo}`; }
+      else if (perdeu) { fim = true; st.className = "text-sm font-bold text-rose-700"; st.textContent = `Fim de jogo! A resposta era: ${atual.termo}`; }
       render();
     }
 
