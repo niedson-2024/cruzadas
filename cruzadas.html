@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Palavras Cruzadas — Conscienciologia</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .crossword-grid {
       display: grid;
       gap: 2px;
       background-color: #1e293b;
-      border: 4px solid #1e293b;
+      border: 3px solid #1e293b;
       border-radius: 6px;
       margin: 0 auto;
     }
@@ -26,38 +23,16 @@
       align-items: center;
       justify-content: center;
     }
-    .cell-active {
-      background-color: #ffffff;
-    }
-    .cell-hyphen {
-      background-color: #e2e8f0;
-      color: #475569;
-      font-weight: 800;
-      user-select: none;
-    }
+    .cell-active { background-color: #ffffff; }
+    .cell-hyphen { background-color: #e2e8f0; color: #475569; font-weight: 800; user-select: none; }
     .cell-input {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: transparent;
-      text-align: center;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #0f172a;
-      outline: none;
-      padding: 0;
-      cursor: pointer;
+      width: 100%; height: 100%; border: none; background: transparent;
+      text-align: center; font-weight: 700; text-transform: uppercase;
+      color: #0f172a; outline: none; padding: 0; cursor: pointer;
     }
     .cell-num {
-      position: absolute;
-      top: 2px;
-      left: 3px;
-      font-size: 9px;
-      font-weight: 700;
-      line-height: 1;
-      color: #334155;
-      pointer-events: none;
-      z-index: 10;
+      position: absolute; top: 1px; left: 2px; font-size: 8px;
+      font-weight: 700; line-height: 1; color: #334155; pointer-events: none; z-index: 10;
     }
     .cell-word-highlight { background-color: #dbeafe !important; }
     .cell-hyphen.cell-word-highlight { background-color: #bfdbfe !important; }
@@ -72,107 +47,86 @@
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Cabeçalho -->
-  <header class="bg-white border-b border-slate-200 px-4 py-3 shadow-sm">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-4 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex items-center justify-between lg:justify-start gap-3">
         <a href="index.html" class="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">← Portal</a>
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">
-            Palavras Cruzadas
-          </h1>
-          <p class="text-[11px] text-slate-500" id="statusDicionario">
-            Inicializando acervo...
-          </p>
+        <div class="text-right lg:text-left">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Palavras Cruzadas</h1>
+          <p class="text-[11px] text-slate-500" id="statusDicionario">Inicializando acervo...</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="livroSelect" class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-medium bg-white max-w-[210px]">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2.5 py-2 text-xs font-medium bg-white w-full sm:w-auto sm:max-w-[200px]">
           <option value="todos">Todos os livros</option>
         </select>
-
-        <select id="tipoSelect" class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-medium bg-white">
+        <select id="tipoSelect" class="border border-slate-300 rounded-md px-2 py-2 text-xs font-medium bg-white">
           <option value="todas" selected>Compostas + Únicas</option>
           <option value="unicas">Só 1 palavra</option>
         </select>
-
-        <select id="dificuldadeSelect" class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-medium bg-white">
-          <option value="facil" selected>Fácil (7 — conceitos curtos)</option>
+        <select id="dificuldadeSelect" class="border border-slate-300 rounded-md px-2 py-2 text-xs font-medium bg-white">
+          <option value="facil" selected>Fácil (7 — curtos)</option>
           <option value="medio">Médio (10)</option>
           <option value="dificil">Difícil (14)</option>
         </select>
-
-        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition" title="Carregar um arquivo .json do computador">
-          Carregar JSON
-          <input type="file" id="jsonFileInput" accept=".json" class="hidden" />
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-md text-center transition touch-manipulation">
+          Carregar JSON<input type="file" id="jsonFileInput" accept=".json" class="hidden" />
         </label>
-
-        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">
+        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-2 rounded-md transition touch-manipulation">
           Novo Jogo
         </button>
       </div>
     </div>
   </header>
-<div class="max-w-7xl w-full mx-auto px-4 pt-3">
-  <div class="bg-blue-50 border border-blue-200 text-blue-950 rounded-lg px-4 py-2 text-xs sm:text-sm">
-    <strong>Como jogar:</strong> Clique em qualquer quadrado branco ou em uma dica para começar. Preencha as letras correspondentes à definição. Nos termos compostos, o hífen (<strong>–</strong>) é pulado automaticamente ao digitar. Use o modo <strong>Fácil</strong> para priorizar conceitos curtos.
+
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-4 pt-3">
+    <div class="bg-blue-50 border border-blue-200 text-blue-950 rounded-lg px-3.5 py-2 text-xs sm:text-sm leading-snug">
+      <strong>Como jogar:</strong> Toque em qualquer quadrado branco ou em uma dica para começar. Nos termos compostos, o hífen (<strong>–</strong>) é pulado automaticamente ao digitar. Use o modo <strong>Fácil</strong> para priorizar conceitos curtos.
+    </div>
   </div>
-</div>
-  <!-- Área Principal -->
-  <main class="max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
-    <!-- Coluna do Tabuleiro -->
+
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
     <section class="lg:col-span-7 flex flex-col items-center">
-      <!-- Dica Ativa -->
-      <div id="activeClueBanner" class="w-full bg-blue-50 border border-blue-200 rounded-lg px-4 py-2.5 mb-3 text-sm text-blue-950 min-h-[56px] flex items-center">
+      <div id="activeClueBanner" class="w-full bg-white border border-blue-200 rounded-lg px-3.5 py-2.5 mb-2 text-xs sm:text-sm text-blue-950 min-h-[52px] flex items-center shadow-sm">
         Aguardando carregamento do acervo...
       </div>
 
-      <!-- Grade -->
-      <div class="w-full overflow-auto flex justify-center py-2">
+      <div class="w-full overflow-x-auto flex justify-center py-2">
         <div id="gridContainer" class="crossword-grid"></div>
       </div>
 
-      <!-- Botões de Ação -->
-      <div class="mt-4 flex flex-wrap justify-center gap-2">
-        <button id="btnVerificar" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-2 rounded-md transition">
-          Verificar
-        </button>
-        <button id="btnDica" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3.5 py-2 rounded-md transition">
-          Dica (Letra)
-        </button>
-        <button id="btnRevelar" class="bg-slate-600 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-md transition">
-          Revelar Palavra
-        </button>
+      <div class="mt-3 grid grid-cols-3 gap-2 w-full max-w-md">
+        <button id="btnVerificar" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Verificar</button>
+        <button id="btnDica" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Dica (Letra)</button>
+        <button id="btnRevelar" class="bg-slate-600 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Revelar</button>
       </div>
     </section>
 
-    <!-- Coluna de Dicas -->
-    <aside class="lg:col-span-5 flex flex-col gap-4">
-      <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm max-h-[340px] overflow-y-auto">
+    <aside class="lg:col-span-5 flex flex-col gap-3">
+      <div class="bg-white border border-slate-200 rounded-lg p-3.5 shadow-sm max-h-[280px] sm:max-h-[340px] overflow-y-auto">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Horizontais</h2>
-        <ul id="cluesAcross" class="space-y-1.5 text-sm"></ul>
+        <ul id="cluesAcross" class="space-y-1.5 text-xs sm:text-sm"></ul>
       </div>
-
-      <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm max-h-[340px] overflow-y-auto">
+      <div class="bg-white border border-slate-200 rounded-lg p-3.5 shadow-sm max-h-[280px] sm:max-h-[340px] overflow-y-auto">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Verticais</h2>
-        <ul id="cluesDown" class="space-y-1.5 text-sm"></ul>
+        <ul id="cluesDown" class="space-y-1.5 text-xs sm:text-sm"></ul>
       </div>
     </aside>
   </main>
 
   <script>
     const BANCO_FALLBACK = [
-      { termo: "ADCON", grade: "ADCON", formato: "(5)", palavra_unica: true, definicao: "O _____ é o “con” ou unidade de lucidez recuperada pela conscin durante a vida humana.", livro: "Exemplo" },
-      { termo: "ANDROCHACRA", grade: "ANDROCHACRA", formato: "(11)", palavra_unica: true, definicao: "O _____ é o sexochacra do homem.", livro: "Exemplo" },
-      { termo: "ANDROSSOMA", grade: "ANDROSSOMA", formato: "(10)", palavra_unica: true, definicao: "O _____ é o corpo humano masculino ou específico do homem.", livro: "Exemplo" },
-      { termo: "GINOCHACRA", grade: "GINOCHACRA", formato: "(10)", palavra_unica: true, definicao: "O _____ é o sexochacra da mulher.", livro: "Exemplo" },
-      { termo: "CONSCIN", grade: "CONSCIN", formato: "(7)", palavra_unica: true, definicao: "A _____ é a consciência intrafísica, ou humana.", livro: "Exemplo" },
-      { termo: "CONSCIEX", grade: "CONSCIEX", formato: "(8)", palavra_unica: true, definicao: "_____ é a consciência extrafísica.", livro: "Exemplo" },
-      { termo: "ANTIPENSENE", grade: "ANTIPENSENE", formato: "(11)", palavra_unica: true, definicao: "O _____ é o pensene antagônico, comum nas refutações e nos debates produtivos.", livro: "Exemplo" },
-      { termo: "AUTOPENSENE", grade: "AUTOPENSENE", formato: "(11)", palavra_unica: true, definicao: "O _____ é o pensene da própria consciência, específico e diferente de todos os outros.", livro: "Exemplo" },
-      { termo: "AMBIENTEX", grade: "AMBIENTEX", formato: "(9)", palavra_unica: true, definicao: "O _____ é o local ou meio onde a conscin projetada se manifesta fora do corpo humano.", livro: "Exemplo" },
-      { termo: "ALCOVA BLINDADA", grade: "ALCOVA-BLINDADA", formato: "(6-8)", palavra_unica: false, definicao: "A _____ é o local intrafísico-extrafísico tratado energeticamente.", livro: "Exemplo" }
+      { termo: "ADCON", grade: "ADCON", formato: "(5)", palavra_unica: true, definicao: "O _____ é o “con” ou unidade de lucidez recuperada pela conscin durante a vida humana." },
+      { termo: "ANDROCHACRA", grade: "ANDROCHACRA", formato: "(11)", palavra_unica: true, definicao: "O _____ é o sexochacra do homem." },
+      { termo: "ANDROSSOMA", grade: "ANDROSSOMA", formato: "(10)", palavra_unica: true, definicao: "O _____ é o corpo humano masculino ou específico do homem." },
+      { termo: "GINOCHACRA", grade: "GINOCHACRA", formato: "(10)", palavra_unica: true, definicao: "O _____ é o sexochacra da mulher." },
+      { termo: "CONSCIN", grade: "CONSCIN", formato: "(7)", palavra_unica: true, definicao: "A _____ é a consciência intrafísica, ou humana." },
+      { termo: "CONSCIEX", grade: "CONSCIEX", formato: "(8)", palavra_unica: true, definicao: "_____ é a consciência extrafísica." },
+      { termo: "ANTIPENSENE", grade: "ANTIPENSENE", formato: "(11)", palavra_unica: true, definicao: "O _____ é o pensene antagônico, comum nas refutações e debates produtivos." },
+      { termo: "AUTOPENSENE", grade: "AUTOPENSENE", formato: "(11)", palavra_unica: true, definicao: "O _____ é o pensene da própria consciência." },
+      { termo: "AMBIENTEX", grade: "AMBIENTEX", formato: "(9)", palavra_unica: true, definicao: "O _____ é o local ou meio onde a conscin projetada se manifesta fora do corpo humano." },
+      { termo: "ALCOVA BLINDADA", grade: "ALCOVA-BLINDADA", formato: "(6-8)", palavra_unica: false, definicao: "A _____ é o local intrafísico-extrafísico tratado energeticamente." }
     ];
 
     const CONFIG_DIFICULDADE = {
@@ -181,41 +135,26 @@
       dificil: { qtd: 14, maxDef: Infinity, maxGrade: 24 }
     };
 
-    let catalogoLivros = [];
-    let acervoPorLivro = {};
-    let bancoAtivo = [...BANCO_FALLBACK];
+    let acervoPorLivro = {}, bancoAtivo = [...BANCO_FALLBACK];
+    let grid = [], placedWords = [], rows = 0, cols = 0;
+    let activeDir = "across", activeWord = null, focusedCell = null;
 
-    let grid = [];
-    let placedWords = [];
-    let rows = 0, cols = 0;
-    let activeDir = "across";
-    let activeWord = null;
-    let focusedCell = null;
+    const normalizeLetter = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
 
-    function normalizeLetter(str) {
-      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
-    }
-
-    function prepararEntrada(item, nomeLivro = "Acervo") {
+    function prepararEntrada(item) {
       let grade = (item.grade || "").toUpperCase().trim();
       if (!grade && item.termo) {
         grade = item.termo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, "-").replace(/[^A-Z\-]/g, "");
       }
       if (!grade || grade.length < 4 || grade.length > 24) return null;
-
       const def = (item.definicao || "").replace(/\s+/g, " ").trim();
       if (def.length < 10) return null;
-
-      const formato = item.formato || `(${grade.split("-").map(p => p.length).join("-")})`;
-      const unica = typeof item.palavra_unica === "boolean" ? item.palavra_unica : !grade.includes("-");
-
       return {
         termo: item.termo || grade,
         grade,
-        formato,
-        palavra_unica: unica,
-        definicao: def,
-        livro: nomeLivro
+        formato: item.formato || `(${grade.split("-").map(p => p.length).join("-")})`,
+        palavra_unica: typeof item.palavra_unica === "boolean" ? item.palavra_unica : !grade.includes("-"),
+        definicao: def
       };
     }
 
@@ -225,187 +164,106 @@
       const dif = document.getElementById("dificuldadeSelect").value;
       const cfg = CONFIG_DIFICULDADE[dif] || CONFIG_DIFICULDADE.facil;
 
-      let base = [];
-      if (livroId === "todos") {
-        const chaves = Object.keys(acervoPorLivro);
-        if (chaves.length === 0) base = [...BANCO_FALLBACK];
-        else chaves.forEach(k => base.push(...acervoPorLivro[k]));
-      } else {
-        base = acervoPorLivro[livroId] ? [...acervoPorLivro[livroId]] : [...BANCO_FALLBACK];
-      }
+      let base = livroId === "todos" ? Object.values(acervoPorLivro).flat() : (acervoPorLivro[livroId] || []);
+      if (!base.length) base = [...BANCO_FALLBACK];
+      if (tipo === "unicas") base = base.filter(v => v.palavra_unica);
 
-      if (tipo === "unicas") {
-        base = base.filter(v => v.palavra_unica);
-      }
-
-      // Remove duplicados pela grade
       const vistos = new Set();
-      const semDuplicados = base.filter(v => {
-        if (vistos.has(v.grade)) return false;
-        vistos.add(v.grade);
-        return true;
-      });
+      const semDuplicados = base.filter(v => !vistos.has(v.grade) && vistos.add(v.grade));
 
-      // Filtra por tamanho da definição/termo conforme a dificuldade
-      let filtrados = semDuplicados.filter(
-        v => v.definicao.length <= cfg.maxDef && v.grade.length <= cfg.maxGrade
-      );
-
-      // Se o filtro fácil ficar com poucos itens, pega os conceitos mais curtos disponíveis
+      let filtrados = semDuplicados.filter(v => v.definicao.length <= cfg.maxDef && v.grade.length <= cfg.maxGrade);
       if (filtrados.length < cfg.qtd * 2) {
-        filtrados = [...semDuplicados].sort(
-          (a, b) => a.definicao.length - b.definicao.length || a.grade.length - b.grade.length
-        );
+        filtrados = [...semDuplicados].sort((a, b) => a.definicao.length - b.definicao.length || a.grade.length - b.grade.length);
       }
-
       bancoAtivo = filtrados;
-
-      const rotuloDif = dif === "facil" ? "conceitos curtos" : (dif === "medio" ? "médio" : "todos os tamanhos");
-      document.getElementById("statusDicionario").textContent =
-        `${bancoAtivo.length} verbetes no filtro atual (${rotuloDif})`;
+      document.getElementById("statusDicionario").textContent = `${bancoAtivo.length} verbetes disponíveis`;
     }
 
     async function carregarCatalogo() {
       const select = document.getElementById("livroSelect");
       try {
-        const resp = await fetch("livros/index.json");
-        if (!resp.ok) throw new Error("Catálogo não encontrado");
-        catalogoLivros = await resp.json();
-
-        select.innerHTML = `<option value="todos">Todos os livros</option>`;
-        for (const livro of catalogoLivros) {
+        const cat = await (await fetch("livros/index.json")).json();
+        for (const l of cat) {
           const opt = document.createElement("option");
-          opt.value = livro.id;
-          opt.textContent = livro.titulo;
-          select.appendChild(opt);
-
-          try {
-            const rLivro = await fetch(livro.arquivo);
-            if (!rLivro.ok) continue;
-            const dados = await rLivro.json();
-            acervoPorLivro[livro.id] = dados
-              .map(item => prepararEntrada(item, livro.titulo))
-              .filter(Boolean);
-          } catch (e) {
-            console.warn("Erro ao carregar livro:", livro.arquivo, e);
-          }
+          opt.value = l.id; opt.textContent = l.titulo; select.appendChild(opt);
+          const dados = await (await fetch(l.arquivo)).json();
+          acervoPorLivro[l.id] = dados.map(prepararEntrada).filter(Boolean);
         }
-        atualizarBancoAtivo();
-      } catch (e) {
-        document.getElementById("statusDicionario").textContent =
-          "Modo local: clique em 'Carregar JSON' para abrir o seu neologismos.json";
-      }
+      } catch {}
+      atualizarBancoAtivo();
       iniciarJogo();
     }
 
-    document.getElementById("jsonFileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
+    document.getElementById("jsonFileInput").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = evt => {
         try {
-          const data = JSON.parse(evt.target.result);
           const id = "local_" + Date.now();
-          const nome = file.name.replace(/\.json$/i, "");
-          const limpos = data.map(item => prepararEntrada(item, nome)).filter(Boolean);
-          if (limpos.length < 7) {
-            alert("Poucos verbetes válidos encontrados neste JSON.");
-            return;
-          }
-          acervoPorLivro[id] = limpos;
-
-          const select = document.getElementById("livroSelect");
-          const opt = document.createElement("option");
-          opt.value = id;
-          opt.textContent = nome;
-          select.appendChild(opt);
-          select.value = id;
-
+          acervoPorLivro[id] = JSON.parse(evt.target.result).map(prepararEntrada).filter(Boolean);
+          const sel = document.getElementById("livroSelect");
+          sel.innerHTML += `<option value="${id}">${f.name.replace(/\.json$/i, "")}</option>`;
+          sel.value = id;
           atualizarBancoAtivo();
           iniciarJogo();
-        } catch (err) {
-          alert("Erro ao ler JSON: " + err.message);
-        }
+        } catch (err) { alert("Erro ao ler JSON: " + err.message); }
       };
-      reader.readAsText(file, "utf-8");
+      r.readAsText(f, "utf-8");
     });
 
     function gerarGrade(targetCount) {
-      const pool = [...bancoAtivo]
-        .sort(() => Math.random() - 0.5)
-        .slice(0, Math.min(targetCount * 6, bancoAtivo.length));
+      const pool = [...bancoAtivo].sort(() => Math.random() - 0.5).slice(0, Math.min(targetCount * 6, bancoAtivo.length));
       pool.sort((a, b) => b.grade.length - a.grade.length);
-
       const SIZE = 44;
       const board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
       const placed = [];
 
-      const first = pool.shift();
-      if (!first) return;
-      const startR = Math.floor(SIZE / 2);
-      const startC = Math.floor((SIZE - first.grade.length) / 2);
-      for (let i = 0; i < first.grade.length; i++) board[startR][startC + i] = first.grade[i];
-      placed.push({ ...first, row: startR, col: startC, dir: "across" });
+      const first = pool.shift(); if (!first) return;
+      const sr = Math.floor(SIZE / 2), sc = Math.floor((SIZE - first.grade.length) / 2);
+      for (let i = 0; i < first.grade.length; i++) board[sr][sc + i] = first.grade[i];
+      placed.push({ ...first, row: sr, col: sc, dir: "across" });
 
       for (const entry of pool) {
         if (placed.length >= targetCount) break;
-        let best = null;
-        let bestScore = Infinity;
-
+        let best = null, bestScore = Infinity;
         for (const p of placed) {
-          const newDir = p.dir === "across" ? "down" : "across";
+          const nd = p.dir === "across" ? "down" : "across";
           for (let i = 0; i < entry.grade.length; i++) {
-            const chEntry = entry.grade[i];
-            if (chEntry === "-") continue;
+            const ch = entry.grade[i];
+            if (ch === "-") continue;
             for (let j = 0; j < p.grade.length; j++) {
-              if (chEntry !== p.grade[j]) continue;
-              const r = newDir === "across" ? p.row + j : p.row - i;
-              const c = newDir === "across" ? p.col - i : p.col + j;
-              if (podeColocar(board, SIZE, entry.grade, r, c, newDir)) {
-                const distCentro = Math.abs(r - SIZE / 2) + Math.abs(c - SIZE / 2);
-                if (distCentro < bestScore) {
-                  bestScore = distCentro;
-                  best = { r, c, dir: newDir };
-                }
+              if (ch !== p.grade[j]) continue;
+              const r = nd === "across" ? p.row + j : p.row - i;
+              const c = nd === "across" ? p.col - i : p.col + j;
+              if (podeColocar(board, SIZE, entry.grade, r, c, nd)) {
+                const dist = Math.abs(r - SIZE / 2) + Math.abs(c - SIZE / 2);
+                if (dist < bestScore) { bestScore = dist; best = { r, c, dir: nd }; }
               }
             }
           }
         }
-
         if (best) {
           for (let i = 0; i < entry.grade.length; i++) {
-            const rr = best.dir === "across" ? best.r : best.r + i;
-            const cc = best.dir === "across" ? best.c + i : best.c;
-            board[rr][cc] = entry.grade[i];
+            board[best.dir === "across" ? best.r : best.r + i][best.dir === "across" ? best.c + i : best.c] = entry.grade[i];
           }
           placed.push({ ...entry, row: best.r, col: best.c, dir: best.dir });
         }
       }
 
       let minR = SIZE, maxR = 0, minC = SIZE, maxC = 0;
-      for (let r = 0; r < SIZE; r++) {
-        for (let c = 0; c < SIZE; c++) {
-          if (board[r][c]) {
-            minR = Math.min(minR, r); maxR = Math.max(maxR, r);
-            minC = Math.min(minC, c); maxC = Math.max(maxC, c);
-          }
-        }
-      }
+      for (let r = 0; r < SIZE; r++)
+        for (let c = 0; c < SIZE; c++)
+          if (board[r][c]) { minR = Math.min(minR, r); maxR = Math.max(maxR, r); minC = Math.min(minC, c); maxC = Math.max(maxC, c); }
 
-      rows = maxR - minR + 1;
-      cols = maxC - minC + 1;
-      grid = Array.from({ length: rows }, (_, r) =>
-        Array.from({ length: cols }, (_, c) => board[minR + r][minC + c])
-      );
+      rows = maxR - minR + 1; cols = maxC - minC + 1;
+      grid = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => board[minR + r][minC + c]));
       placedWords = placed.map(p => ({ ...p, row: p.row - minR, col: p.col - minC }));
-
       placedWords.sort((a, b) => a.row - b.row || a.col - b.col);
-      let num = 1;
-      const coords = new Map();
+      let num = 1; const coords = new Map();
       for (const p of placedWords) {
-        const key = `${p.row},${p.col}`;
-        if (!coords.has(key)) coords.set(key, num++);
-        p.num = coords.get(key);
+        const k = `${p.row},${p.col}`;
+        if (!coords.has(k)) coords.set(k, num++);
+        p.num = coords.get(k);
       }
     }
 
@@ -413,181 +271,110 @@
       if (r < 0 || c < 0) return false;
       if (dir === "across" && c + word.length >= SIZE) return false;
       if (dir === "down" && r + word.length >= SIZE) return false;
-
-      const beforeR = dir === "across" ? r : r - 1;
-      const beforeC = dir === "across" ? c - 1 : c;
-      const afterR = dir === "across" ? r : r + word.length;
-      const afterC = dir === "across" ? c + word.length : c;
-      if (beforeR >= 0 && beforeC >= 0 && board[beforeR][beforeC]) return false;
-      if (afterR < SIZE && afterC < SIZE && board[afterR][afterC]) return false;
-
-      let intersections = 0;
+      const bR = dir === "across" ? r : r - 1, bC = dir === "across" ? c - 1 : c;
+      const aR = dir === "across" ? r : r + word.length, aC = dir === "across" ? c + word.length : c;
+      if (bR >= 0 && bC >= 0 && board[bR][bC]) return false;
+      if (aR < SIZE && aC < SIZE && board[aR][aC]) return false;
+      let inter = 0;
       for (let i = 0; i < word.length; i++) {
-        const rr = dir === "across" ? r : r + i;
-        const cc = dir === "across" ? c + i : c;
-        const cur = board[rr][cc];
-        const ch = word[i];
-
+        const rr = dir === "across" ? r : r + i, cc = dir === "across" ? c + i : c;
+        const cur = board[rr][cc], ch = word[i];
         if (ch === "-") {
           if (cur) return false;
-          if (dir === "across") {
-            if ((rr > 0 && board[rr - 1][cc]) || (rr < SIZE - 1 && board[rr + 1][cc])) return false;
-          } else {
-            if ((cc > 0 && board[rr][cc - 1]) || (cc < SIZE - 1 && board[rr][cc + 1])) return false;
-          }
+          if (dir === "across" ? ((rr > 0 && board[rr-1][cc]) || (rr < SIZE-1 && board[rr+1][cc])) : ((cc > 0 && board[rr][cc-1]) || (cc < SIZE-1 && board[rr][cc+1]))) return false;
           continue;
         }
-
         if (cur && cur !== ch) return false;
-        if (cur === ch) {
-          intersections++;
-        } else {
-          if (dir === "across") {
-            if ((rr > 0 && board[rr - 1][cc]) || (rr < SIZE - 1 && board[rr + 1][cc])) return false;
-          } else {
-            if ((cc > 0 && board[rr][cc - 1]) || (cc < SIZE - 1 && board[rr][cc + 1])) return false;
-          }
-        }
+        if (cur === ch) inter++;
+        else if (dir === "across" ? ((rr > 0 && board[rr-1][cc]) || (rr < SIZE-1 && board[rr+1][cc])) : ((cc > 0 && board[rr][cc-1]) || (cc < SIZE-1 && board[rr][cc+1]))) return false;
       }
-      return intersections > 0;
+      return inter > 0;
     }
 
     function renderizar() {
       const container = document.getElementById("gridContainer");
-      const maxWidth = Math.min(window.innerWidth - 48, 700);
-      const cellSize = Math.max(20, Math.min(38, Math.floor(maxWidth / Math.max(cols, 1))));
+      const maxWidth = Math.min(window.innerWidth - 32, 680);
+      const cellSize = Math.max(20, Math.min(36, Math.floor(maxWidth / Math.max(cols, 1))));
       container.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
       container.innerHTML = "";
-
-      const numMap = new Map();
-      for (const p of placedWords) numMap.set(`${p.row},${p.col}`, p.num);
+      const numMap = new Map(placedWords.map(p => [`${p.row},${p.col}`, p.num]));
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const val = grid[r][c];
-          const cellDiv = document.createElement("div");
-          cellDiv.className = "cell-wrapper";
-          cellDiv.dataset.r = r;
-          cellDiv.dataset.c = c;
-
+          const div = document.createElement("div");
+          div.className = "cell-wrapper"; div.dataset.r = r; div.dataset.c = c;
           if (val === "-") {
-            cellDiv.classList.add("cell-hyphen");
-            cellDiv.style.fontSize = `${Math.floor(cellSize * 0.55)}px`;
-            cellDiv.textContent = "–";
+            div.classList.add("cell-hyphen");
+            div.style.fontSize = `${Math.floor(cellSize * 0.52)}px`;
+            div.textContent = "–";
           } else if (val) {
-            cellDiv.classList.add("cell-active");
+            div.classList.add("cell-active");
             const num = numMap.get(`${r},${c}`);
-            if (num) {
-              const span = document.createElement("span");
-              span.className = "cell-num";
-              span.textContent = num;
-              cellDiv.appendChild(span);
-            }
-            const input = document.createElement("input");
-            input.type = "text";
-            input.maxLength = 1;
-            input.className = "cell-input";
-            input.style.fontSize = `${Math.floor(cellSize * 0.52)}px`;
-            input.dataset.r = r;
-            input.dataset.c = c;
-
-            input.addEventListener("click", () => focarCelula(r, c, true));
-            input.addEventListener("input", (e) => {
+            if (num) { const sp = document.createElement("span"); sp.className = "cell-num"; sp.textContent = num; div.appendChild(sp); }
+            const inp = document.createElement("input");
+            inp.type = "text"; inp.maxLength = 1; inp.className = "cell-input";
+            inp.style.fontSize = `${Math.floor(cellSize * 0.5)}px`;
+            inp.dataset.r = r; inp.dataset.c = c;
+            inp.addEventListener("click", () => focarCelula(r, c, true));
+            inp.addEventListener("input", e => {
               const clean = normalizeLetter(e.target.value);
               e.target.value = clean ? clean[0] : "";
-              cellDiv.classList.remove("cell-correct", "cell-wrong");
+              div.classList.remove("cell-correct", "cell-wrong");
               if (e.target.value) moverFoco(1);
             });
-            input.addEventListener("keydown", (e) => {
-              if (e.key === "Backspace" && !input.value) {
-                e.preventDefault();
-                moverFoco(-1);
-              } else if (e.key === "ArrowRight") { e.preventDefault(); activeDir = "across"; moverFoco(1); }
+            inp.addEventListener("keydown", e => {
+              if (e.key === "Backspace" && !inp.value) { e.preventDefault(); moverFoco(-1); }
+              else if (e.key === "ArrowRight") { e.preventDefault(); activeDir = "across"; moverFoco(1); }
               else if (e.key === "ArrowLeft") { e.preventDefault(); activeDir = "across"; moverFoco(-1); }
               else if (e.key === "ArrowDown") { e.preventDefault(); activeDir = "down"; moverFoco(1); }
               else if (e.key === "ArrowUp") { e.preventDefault(); activeDir = "down"; moverFoco(-1); }
             });
-            cellDiv.appendChild(input);
+            div.appendChild(inp);
           }
-
-          container.appendChild(cellDiv);
+          container.appendChild(div);
         }
       }
 
-      const ulAcross = document.getElementById("cluesAcross");
-      const ulDown = document.getElementById("cluesDown");
-      ulAcross.innerHTML = "";
-      ulDown.innerHTML = "";
-
+      const ulA = document.getElementById("cluesAcross"), ulD = document.getElementById("cluesDown");
+      ulA.innerHTML = ""; ulD.innerHTML = "";
       for (const p of placedWords) {
         const li = document.createElement("li");
-        li.className = "cursor-pointer hover:bg-blue-50 p-1.5 rounded transition";
-        li.innerHTML = `<span class="font-bold text-blue-800">${p.num}.</span> ${p.definicao} <span class="text-xs font-semibold text-slate-500">${p.formato}</span>`;
-        li.addEventListener("click", () => {
-          activeDir = p.dir;
-          focarCelula(p.row, p.col, false);
-        });
-        (p.dir === "across" ? ulAcross : ulDown).appendChild(li);
+        li.className = "cursor-pointer hover:bg-blue-50 active:bg-blue-100 p-1.5 rounded transition touch-manipulation";
+        li.innerHTML = `<span class="font-bold text-blue-800">${p.num}.</span> ${p.definicao} <span class="text-[11px] font-semibold text-slate-500">${p.formato}</span>`;
+        li.addEventListener("click", () => { activeDir = p.dir; focarCelula(p.row, p.col, false); });
+        (p.dir === "across" ? ulA : ulD).appendChild(li);
       }
-
-      if (placedWords.length) {
-        activeDir = placedWords[0].dir;
-        focarCelula(placedWords[0].row, placedWords[0].col, false);
-      }
+      if (placedWords.length) { activeDir = placedWords[0].dir; focarCelula(placedWords[0].row, placedWords[0].col, false); }
     }
 
-    function focarCelula(r, c, toggleDir) {
-      if (toggleDir && focusedCell && focusedCell.r === r && focusedCell.c === c) {
-        activeDir = activeDir === "across" ? "down" : "across";
-      }
+    function focarCelula(r, c, toggle) {
+      if (toggle && focusedCell && focusedCell.r === r && focusedCell.c === c) activeDir = activeDir === "across" ? "down" : "across";
       focusedCell = { r, c };
-
-      let match = placedWords.find(p =>
-        p.dir === activeDir && (
-          (p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) ||
-          (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length)
-        )
-      );
+      let match = placedWords.find(p => p.dir === activeDir && ((p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) || (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length)));
       if (!match) {
-        match = placedWords.find(p =>
-          (p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) ||
-          (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length)
-        );
+        match = placedWords.find(p => (p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) || (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length));
         if (match) activeDir = match.dir;
       }
       activeWord = match;
-
-      document.querySelectorAll(".cell-wrapper").forEach(el => {
-        el.classList.remove("cell-word-highlight", "cell-focused");
-      });
-
+      document.querySelectorAll(".cell-wrapper").forEach(el => el.classList.remove("cell-word-highlight", "cell-focused"));
       if (activeWord) {
         for (let i = 0; i < activeWord.grade.length; i++) {
           const rr = activeWord.dir === "across" ? activeWord.row : activeWord.row + i;
           const cc = activeWord.dir === "across" ? activeWord.col + i : activeWord.col;
-          const el = document.querySelector(`.cell-wrapper[data-r="${rr}"][data-c="${cc}"]`);
-          if (el) el.classList.add("cell-word-highlight");
+          document.querySelector(`.cell-wrapper[data-r="${rr}"][data-c="${cc}"]`)?.classList.add("cell-word-highlight");
         }
-        document.getElementById("activeClueBanner").innerHTML =
-          `<div><strong>${activeWord.num} (${activeWord.dir === "across" ? "Horizontal" : "Vertical"})</strong> ${activeWord.definicao} <span class="font-semibold text-blue-700">${activeWord.formato}</span></div>`;
+        document.getElementById("activeClueBanner").innerHTML = `<div><strong>${activeWord.num} (${activeWord.dir === "across" ? "Horiz." : "Vert."})</strong> ${activeWord.definicao} <span class="font-semibold text-blue-700">${activeWord.formato}</span></div>`;
       }
-
-      const focusedEl = document.querySelector(`.cell-wrapper[data-r="${r}"][data-c="${c}"]`);
-      if (focusedEl) {
-        focusedEl.classList.add("cell-focused");
-        const inp = focusedEl.querySelector("input");
-        if (inp) inp.focus();
-      }
+      const f = document.querySelector(`.cell-wrapper[data-r="${r}"][data-c="${c}"]`);
+      if (f) { f.classList.add("cell-focused"); f.querySelector("input")?.focus(); }
     }
 
     function moverFoco(step) {
       if (!focusedCell) return;
-      let nr = focusedCell.r;
-      let nc = focusedCell.c;
-
+      let nr = focusedCell.r, nc = focusedCell.c;
       while (true) {
-        nr += activeDir === "down" ? step : 0;
-        nc += activeDir === "across" ? step : 0;
+        nr += activeDir === "down" ? step : 0; nc += activeDir === "across" ? step : 0;
         if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) return;
         const val = grid[nr][nc];
         if (!val) return;
@@ -598,43 +385,26 @@
     }
 
     function iniciarJogo() {
-      const dif = document.getElementById("dificuldadeSelect").value;
-      const cfg = CONFIG_DIFICULDADE[dif] || CONFIG_DIFICULDADE.facil;
-      if (bancoAtivo.length < 3) {
-        alert("Não há palavras suficientes para este filtro.");
-        return;
-      }
+      const cfg = CONFIG_DIFICULDADE[document.getElementById("dificuldadeSelect").value] || CONFIG_DIFICULDADE.facil;
+      if (bancoAtivo.length < 3) { alert("Poucas palavras para este filtro."); return; }
       gerarGrade(cfg.qtd);
       renderizar();
     }
 
-    document.getElementById("livroSelect").addEventListener("change", () => { atualizarBancoAtivo(); iniciarJogo(); });
-    document.getElementById("tipoSelect").addEventListener("change", () => { atualizarBancoAtivo(); iniciarJogo(); });
-    document.getElementById("dificuldadeSelect").addEventListener("change", () => { atualizarBancoAtivo(); iniciarJogo(); });
+    ["livroSelect", "tipoSelect", "dificuldadeSelect"].forEach(id => document.getElementById(id).addEventListener("change", () => { atualizarBancoAtivo(); iniciarJogo(); }));
     document.getElementById("btnNovo").addEventListener("click", iniciarJogo);
-
     document.getElementById("btnVerificar").addEventListener("click", () => {
       document.querySelectorAll(".cell-input").forEach(inp => {
-        const r = +inp.dataset.r, c = +inp.dataset.c;
-        const div = inp.parentElement;
-        div.classList.remove("cell-correct", "cell-wrong");
+        const div = inp.parentElement; div.classList.remove("cell-correct", "cell-wrong");
         if (!inp.value) return;
-        if (inp.value.toUpperCase() === grid[r][c]) div.classList.add("cell-correct");
-        else div.classList.add("cell-wrong");
+        div.classList.add(inp.value.toUpperCase() === grid[+inp.dataset.r][+inp.dataset.c] ? "cell-correct" : "cell-wrong");
       });
     });
-
     document.getElementById("btnDica").addEventListener("click", () => {
       if (!focusedCell) return;
       const inp = document.querySelector(`.cell-input[data-r="${focusedCell.r}"][data-c="${focusedCell.c}"]`);
-      if (inp) {
-        inp.value = grid[focusedCell.r][focusedCell.c];
-        inp.parentElement.classList.remove("cell-wrong");
-        inp.parentElement.classList.add("cell-correct");
-        moverFoco(1);
-      }
+      if (inp) { inp.value = grid[focusedCell.r][focusedCell.c]; inp.parentElement.classList.remove("cell-wrong"); inp.parentElement.classList.add("cell-correct"); moverFoco(1); }
     });
-
     document.getElementById("btnRevelar").addEventListener("click", () => {
       if (!activeWord) return;
       for (let i = 0; i < activeWord.grade.length; i++) {
@@ -642,11 +412,7 @@
         const rr = activeWord.dir === "across" ? activeWord.row : activeWord.row + i;
         const cc = activeWord.dir === "across" ? activeWord.col + i : activeWord.col;
         const inp = document.querySelector(`.cell-input[data-r="${rr}"][data-c="${cc}"]`);
-        if (inp) {
-          inp.value = grid[rr][cc];
-          inp.parentElement.classList.remove("cell-wrong");
-          inp.parentElement.classList.add("cell-correct");
-        }
+        if (inp) { inp.value = grid[rr][cc]; inp.parentElement.classList.remove("cell-wrong"); inp.parentElement.classList.add("cell-correct"); }
       }
     });
 
