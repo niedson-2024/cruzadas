@@ -3,5 +3,11 @@
     "id": "neologismos",
     "titulo": "Dicionário de Neologismos da Conscienciologia",
     "arquivo": "livros/neologismos.json"
+  },
+  {
+    "id": "projeciologia",
+    "titulo": "Projeciologia",
+    "arquivo": "livros/projeciologia.json"
   }
+  
 ]
