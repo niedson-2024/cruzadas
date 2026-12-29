@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anagrama — Conscienciologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tile {
+      min-width: 38px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      border-radius: 8px;
+      user-select: none;
+      transition: transform 0.1s, background-color 0.12s, border-color 0.12s;
+    }
+    @media (min-width: 640px) {
+      .tile { min-width: 44px; height: 48px; font-size: 18px; }
+    }
+    .tile:active { transform: scale(0.95); }
+    .slot {
+      min-width: 38px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      color: #0f172a;
+      user-select: none;
+    }
+    @media (min-width: 640px) {
+      .slot { min-width: 44px; height: 48px; font-size: 18px; }
+    }
+    .slot.filled {
+      border-style: solid;
+      border-color: #d97706;
+      background: #fef3c7;
+      color: #78350f;
+      cursor: pointer;
+    }
+    .slot.correct {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .slot.wrong {
+      border-style: solid;
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-4 py-3 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="flex items-center justify-between sm:justify-start gap-3">
+        <a href="index.html" class="text-xs font-semibold text-amber-700 hover:underline whitespace-nowrap">← Portal</a>
+        <div class="text-right sm:text-left">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Anagrama</h1>
+          <p class="text-[11px] text-slate-500" id="statusAcervo">Inicializando acervo...</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2.5 py-2 text-xs bg-white sm:max-w-[200px]">
+          <option value="todos">Todos os livros</option>
+        </select>
+        <select id="dificuldadeSelect" class="border border-slate-300 rounded-md px-2 py-2 text-xs bg-white">
+          <option value="facil" selected>Fácil (até 8 letras)</option>
+          <option value="medio">Médio (9 a 12 letras)</option>
+          <option value="dificil">Difícil (13+ letras)</option>
+        </select>
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-md text-center transition touch-manipulation">
+          Carregar JSON<input type="file" id="jsonFile" accept=".json" class="hidden" />
+        </label>
+        <button id="btnNovo" class="col-span-2 sm:col-span-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3 py-2 rounded-md transition touch-manipulation">
+          Próxima Palavra
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 pt-3">
+    <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-lg px-3.5 py-2 text-xs sm:text-sm leading-snug">
+      <strong>Como jogar:</strong> Toque nas <strong>letras embaralhadas</strong> para montar o neologismo nos espaços acima. Toque em uma letra já colocada para devolvê-la. Se precisar, use <strong>Ver Definição</strong> como pista.
+    </div>
+  </div>
+
+  <main class="max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col items-center gap-4">
+    <div class="w-full bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+        <span id="placar" class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+          Acertos: 0
+        </span>
+        <span id="infoTamanho" class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full"></span>
+      </div>
+
+      <!-- Dica opcional -->
+      <div id="dicaBox" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-3 mb-5 text-xs sm:text-sm text-slate-700 text-center"></div>
+
+      <!-- Espaços da resposta -->
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2">Sua resposta</div>
+      <div id="slotsArea" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6"></div>
+
+      <!-- Letras embaralhadas -->
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2">Letras disponíveis</div>
+      <div id="poolArea" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 min-h-[48px]"></div>
+
+      <div id="feedback" class="text-center text-sm font-bold mt-5 min-h-[24px]"></div>
+
+      <!-- Ações -->
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-xl mx-auto">
+        <button id="btnDicaDef" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Ver Definição</button>
+        <button id="btnEmbaralhar" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Embaralhar</button>
+        <button id="btnLimpar" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Limpar</button>
+        <button id="btnRevelar" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Revelar</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FALLBACK = [
+      { termo: "ADCON", grade: "ADCON", definicao: "O _____ é o “con” ou unidade de lucidez recuperada pela conscin." },
+      { termo: "CONSCIN", grade: "CONSCIN", definicao: "A _____ é a consciência intrafísica, ou humana." },
+      { termo: "CONSCIEX", grade: "CONSCIEX", definicao: "_____ é a consciência extrafísica." },
+      { termo: "DESSOMA", grade: "DESSOMA", definicao: "A _____ é a desativação do soma, o corpo humano." },
+      { termo: "HOLOSSOMA", grade: "HOLOSSOMA", definicao: "O _____ é o conjunto dos veículos de manifestação da consciência." },
+      { termo: "AUTOPENSENE", grade: "AUTOPENSENE", definicao: "O _____ é o pensene da própria consciência." },
+      { termo: "ANDROCHACRA", grade: "ANDROCHACRA", definicao: "O _____ é o sexochacra do homem." },
+      { termo: "AMBIENTEX", grade: "AMBIENTEX", definicao: "O _____ é o local ou meio onde a conscin projetada se manifesta." }
+    ];
+
+    let acervo = {}, banco = [...FALLBACK];
+    let atual = null, alvo = "", pool = [], resposta = [];
+    let acertos = 0, resolvido = false, estadoResposta = "";
+
+    const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+
+    function atualizarBanco() {
+      const id = document.getElementById("livroSelect").value;
+      const dif = document.getElementById("dificuldadeSelect").value;
+      const lista = id === "todos" ? Object.values(acervo).flat() : (acervo[id] || []);
+      const base = (lista.length ? lista : FALLBACK).filter(v => {
+        const w = norm(v.grade || v.termo);
+        return w.length >= 4 && !String(v.grade || v.termo).includes("-");
+      });
+
+      let filtrados = base.filter(v => {
+        const len = norm(v.grade || v.termo).length;
+        if (dif === "facil") return len <= 8;
+        if (dif === "medio") return len >= 9 && len <= 12;
+        return len >= 13;
+      });
+
+      if (!filtrados.length) filtrados = base;
+      banco = filtrados;
+      document.getElementById("statusAcervo").textContent = `${banco.length} palavras neste nível`;
+    }
+
+    async function init() {
+      const sel = document.getElementById("livroSelect");
+      try {
+        const cat = await (await fetch("livros/index.json")).json();
+        for (const l of cat) {
+          sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`;
+          acervo[l.id] = await (await fetch(l.arquivo)).json();
+        }
+      } catch {}
+      atualizarBanco();
+      novoJogo();
+    }
+
+    document.getElementById("jsonFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const id = "local_" + Date.now();
+          acervo[id] = JSON.parse(ev.target.result);
+          const sel = document.getElementById("livroSelect");
+          sel.innerHTML += `<option value="${id}">${f.name.replace(/\.json$/i, "")}</option>`;
+          sel.value = id;
+          atualizarBanco();
+          novoJogo();
+        } catch (err) { alert("Erro ao ler JSON: " + err.message); }
+      };
+      r.readAsText(f, "utf-8");
+    });
+
+    function embaralharLetras(str) {
+      let arr = str.split("");
+      for (let t = 0; t < 10; t++) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        if (arr.join("") !== str) break;
+      }
+      return arr.map((letra, idx) => ({ id: idx, letra, usada: false }));
+    }
+
+    function novoJogo() {
+      atual = banco[Math.floor(Math.random() * banco.length)];
+      alvo = norm(atual.grade || atual.termo);
+      pool = embaralharLetras(alvo);
+      resposta = Array(alvo.length).fill(null);
+      resolvido = false;
+      estadoResposta = "";
+
+      const dicaBox = document.getElementById("dicaBox");
+      dicaBox.classList.add("hidden");
+      dicaBox.textContent = atual.definicao || "Sem definição disponível.";
+      document.getElementById("infoTamanho").textContent = `${alvo.length} letras`;
+      document.getElementById("feedback").textContent = "";
+      render();
+    }
+
+    function render() {
+      const slotsArea = document.getElementById("slotsArea");
+      slotsArea.innerHTML = "";
+      resposta.forEach((item, pos) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot touch-manipulation";
+        if (item) {
+          btn.textContent = item.letra;
+          btn.classList.add("filled");
+          if (estadoResposta === "ok") btn.classList.add("correct");
+          if (estadoResposta === "err") btn.classList.add("wrong");
+          btn.addEventListener("click", () => removerDaResposta(pos));
+        }
+        slotsArea.appendChild(btn);
+      });
+
+      const poolArea = document.getElementById("poolArea");
+      poolArea.innerHTML = "";
+      pool.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = item.letra;
+        btn.disabled = item.usada || resolvido;
+        btn.className = `tile border-2 touch-manipulation ${
+          item.usada
+            ? "bg-slate-100 border-slate-200 text-slate-300 cursor-default"
+            : "bg-white hover:bg-amber-50 active:bg-amber-100 border-amber-400 text-slate-900 shadow-sm cursor-pointer"
+        }`;
+        btn.addEventListener("click", () => adicionarLetra(item.id));
+        poolArea.appendChild(btn);
+      });
+
+      document.getElementById("placar").textContent = `Acertos: ${acertos}`;
+    }
+
+    function adicionarLetra(id) {
+      if (resolvido) return;
+      const posLivre = resposta.indexOf(null);
+      if (posLivre === -1) return;
+      const item = pool.find(p => p.id === id);
+      if (!item || item.usada) return;
+      item.usada = true;
+      resposta[posLivre] = item;
+      estadoResposta = "";
+      document.getElementById("feedback").textContent = "";
+      render();
+      verificarAutomatico();
+    }
+
+    function removerDaResposta(pos) {
+      if (resolvido) return;
+      const item = resposta[pos];
+      if (!item) return;
+      item.usada = false;
+      resposta[pos] = null;
+      estadoResposta = "";
+      document.getElementById("feedback").textContent = "";
+      render();
+    }
+
+    function verificarAutomatico() {
+      if (resposta.includes(null)) return;
+      const tentativa = resposta.map(r => r.letra).join("");
+      const fb = document.getElementById("feedback");
+      if (tentativa === alvo) {
+        resolvido = true;
+        estadoResposta = "ok";
+        acertos++;
+        fb.className = "text-center text-sm font-bold text-emerald-700 mt-5";
+        fb.textContent = `Correto! Neologismo: ${atual.termo}`;
+        document.getElementById("dicaBox").classList.remove("hidden");
+      } else {
+        estadoResposta = "err";
+        fb.className = "text-center text-sm font-bold text-rose-700 mt-5";
+        fb.textContent = "Ordem incorreta — toque nas letras para reorganizar.";
+      }
+      render();
+    }
+
+    document.getElementById("btnDicaDef").addEventListener("click", () => {
+      document.getElementById("dicaBox").classList.toggle("hidden");
+    });
+
+    document.getElementById("btnEmbaralhar").addEventListener("click", () => {
+      if (resolvido) return;
+      const livres = pool.filter(p => !p.usada);
+      for (let i = livres.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [livres[i].letra, livres[j].letra] = [livres[j].letra, livres[i].letra];
+      }
+      render();
+    });
+
+    document.getElementById("btnLimpar").addEventListener("click", () => {
+      if (resolvido) return;
+      pool.forEach(p => p.usada = false);
+      resposta = Array(alvo.length).fill(null);
+      estadoResposta = "";
+      document.getElementById("feedback").textContent = "";
+      render();
+    });
+
+    document.getElementById("btnRevelar").addEventListener("click", () => {
+      if (resolvido) return;
+      resolvido = true;
+      estadoResposta = "ok";
+      pool.forEach(p => p.usada = true);
+      resposta = alvo.split("").map((letra, i) => ({ id: i, letra, usada: true }));
+      const fb = document.getElementById("feedback");
+      fb.className = "text-center text-sm font-bold text-amber-800 mt-5";
+      fb.textContent = `Resposta: ${atual.termo}`;
+      document.getElementById("dicaBox").classList.remove("hidden");
+      render();
+    });
+
+    document.getElementById("livroSelect").addEventListener("change", () => { atualizarBanco(); novoJogo(); });
+    document.getElementById("dificuldadeSelect").addEventListener("change", () => { atualizarBanco(); novoJogo(); });
+    document.getElementById("btnNovo").addEventListener("click", novoJogo);
+
+    init();
+  </script>
+</body>
+</html>
