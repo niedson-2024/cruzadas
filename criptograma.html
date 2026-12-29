@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criptograma — Conscienciologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .cipher-box {
+      min-width: 26px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+    @media (min-width: 640px) {
+      .cipher-box { min-width: 30px; height: 48px; }
+    }
+    .cipher-box.active { background: #e0e7ff; border-color: #4f46e5; }
+    .cipher-box.fixed { background: #f1f5f9; border-color: #94a3b8; cursor: default; }
+    .cipher-box.correct { background: #dcfce7; border-color: #16a34a; }
+    .cipher-box.wrong { background: #fee2e2; border-color: #dc2626; }
+    .cipher-letter { font-size: 14px; font-weight: 800; line-height: 1.1; color: #0f172a; height: 18px; }
+    .cipher-num { font-size: 9px; font-weight: 700; color: #64748b; line-height: 1; margin-top: 2px; }
+    .cipher-box.active .cipher-num { color: #3730a3; }
+    .cipher-punct {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 2px;
+      font-weight: 700;
+      color: #475569;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-4 py-3 shadow-sm">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="flex items-center justify-between sm:justify-start gap-3">
+        <a href="index.html" class="text-xs font-semibold text-indigo-700 hover:underline whitespace-nowrap">← Portal</a>
+        <div class="text-right sm:text-left">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Criptograma</h1>
+          <p class="text-[11px] text-slate-500" id="statusAcervo">Inicializando acervo...</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2.5 py-2 text-xs bg-white sm:max-w-[200px]">
+          <option value="todos">Todos os livros</option>
+        </select>
+        <select id="dificuldadeSelect" class="border border-slate-300 rounded-md px-2 py-2 text-xs bg-white">
+          <option value="facil" selected>Fácil (4 pistas)</option>
+          <option value="medio">Médio (2 pistas)</option>
+          <option value="dificil">Difícil (0 pistas)</option>
+        </select>
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-md text-center transition touch-manipulation">
+          Carregar JSON<input type="file" id="jsonFile" accept=".json" class="hidden" />
+        </label>
+        <button id="btnNovo" class="col-span-2 sm:col-span-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold px-3 py-2 rounded-md transition touch-manipulation">
+          Nova Mensagem
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-3">
+    <div class="bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-lg px-3.5 py-2 text-xs sm:text-sm leading-snug">
+      <strong>Como jogar:</strong> Cada número corresponde sempre à <strong>mesma letra</strong>. Toque em uma célula codificada para destacar todas as posições daquele número e escolha uma letra no teclado abaixo (ou digite no computador) para decifrar a mensagem.
+    </div>
+  </div>
+
+  <main class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col items-center gap-4">
+    <div class="w-full bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+        <span id="infoNumero" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
+          Toque em um número para começar
+        </span>
+        <span id="progresso" class="text-xs font-bold text-slate-600">0/0 letras</span>
+      </div>
+
+      <!-- Mensagem codificada -->
+      <div id="cipherBoard" class="flex flex-wrap gap-x-3 gap-y-3 justify-center items-start"></div>
+
+      <div id="feedback" class="text-center text-sm font-bold mt-5 min-h-[22px]"></div>
+
+      <!-- Ações -->
+      <div class="mt-4 grid grid-cols-3 gap-2 max-w-md mx-auto">
+        <button id="btnVerificar" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Verificar</button>
+        <button id="btnDica" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Dica (Letra)</button>
+        <button id="btnRevelar" class="bg-slate-600 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 rounded-md transition touch-manipulation">Revelar Tudo</button>
+      </div>
+    </div>
+
+    <!-- Teclado virtual para celular -->
+    <div id="teclado" class="grid grid-cols-7 sm:grid-cols-10 gap-1.5 w-full max-w-xl pb-4"></div>
+  </main>
+
+  <script>
+    const FALLBACK = [
+      { termo: "CONSCIN", definicao: "A _____ é a consciência intrafísica, ou humana." },
+      { termo: "CONSCIEX", definicao: "A _____ é a consciência extrafísica, livre do corpo humano." },
+      { termo: "ADCON", definicao: "O _____ é a unidade de lucidez recuperada pela conscin." },
+      { termo: "AUTOPENSENE", definicao: "O _____ é o pensene da própria consciência." },
+      { termo: "DESSOMA", definicao: "A _____ é a desativação do corpo humano." }
+    ];
+
+    const PISTAS_POR_DIF = { facil: 4, medio: 2, dificil: 0 };
+
+    let acervo = {}, banco = [...FALLBACK];
+    let atual = null, mensagemOriginal = "", mensagemNorm = "";
+    let letraParaNum = {}, numParaLetra = {}, palpitePorNum = {}, fixos = new Set();
+    let numSelecionado = null, statusPorNum = {};
+
+    const normLetra = c => (c || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+    const ehLetra = c => /^[A-Z]$/.test(c);
+
+    function prepararMensagem(item) {
+      let def = (item.definicao || "").replace(/\s+/g, " ").trim();
+      // Se a definição tiver lacuna _____, preenche com o termo para formar frase completa
+      if (/_{2,}/.test(def) && item.termo) {
+        def = def.replace(/_{2,}/g, item.termo);
+      } else if (item.termo && !def.toUpperCase().includes(item.termo.toUpperCase())) {
+        def = `${item.termo}: ${def}`;
+      }
+      // Limita tamanho para ficar confortável na tela do celular
+      if (def.length > 130) {
+        const ponto = def.split(/[.;]/)[0].trim();
+        if (ponto.length >= 25 && ponto.length <= 135) def = ponto + ".";
+        else {
+          const corte = def.slice(0, 120);
+          def = corte.slice(0, corte.lastIndexOf(" ")) + "...";
+        }
+      }
+      return def;
+    }
+
+    function atualizarBanco() {
+      const id = document.getElementById("livroSelect").value;
+      const lista = id === "todos" ? Object.values(acervo).flat() : (acervo[id] || []);
+      const base = lista.length ? lista : FALLBACK;
+      banco = base.filter(v => (v.definicao || "").length >= 15);
+      document.getElementById("statusAcervo").textContent = `${banco.length} frases disponíveis`;
+    }
+
+    async function init() {
+      const sel = document.getElementById("livroSelect");
+      try {
+        const cat = await (await fetch("livros/index.json")).json();
+        for (const l of cat) {
+          sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`;
+          acervo[l.id] = await (await fetch(l.arquivo)).json();
+        }
+      } catch {}
+      atualizarBanco();
+      novoJogo();
+    }
+
+    document.getElementById("jsonFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const id = "local_" + Date.now();
+          acervo[id] = JSON.parse(ev.target.result);
+          const sel = document.getElementById("livroSelect");
+          sel.innerHTML += `<option value="${id}">${f.name.replace(/\.json$/i, "")}</option>`;
+          sel.value = id;
+          atualizarBanco();
+          novoJogo();
+        } catch (err) {
+          alert("Erro ao ler JSON: " + err.message);
+        }
+      };
+      r.readAsText(f, "utf-8");
+    });
+
+    function novoJogo() {
+      atual = banco[Math.floor(Math.random() * banco.length)];
+      mensagemOriginal = prepararMensagem(atual);
+      mensagemNorm = normLetra(mensagemOriginal);
+
+      // Embaralha mapeamento de letras -> números (1..26)
+      const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const numeros = Array.from({ length: 26 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+      letraParaNum = {};
+      numParaLetra = {};
+      alfabeto.forEach((l, i) => {
+        letraParaNum[l] = numeros[i];
+        numParaLetra[numeros[i]] = l;
+      });
+
+      palpitePorNum = {};
+      statusPorNum = {};
+      fixos = new Set();
+      numSelecionado = null;
+
+      // Descobre quais letras aparecem na frase
+      const letrasPresentes = [...new Set([...mensagemNorm].filter(ehLetra))];
+      const dif = document.getElementById("dificuldadeSelect").value;
+      const qtdPistas = Math.min(PISTAS_POR_DIF[dif] ?? 4, Math.max(0, letrasPresentes.length - 3));
+
+      const sorteadas = [...letrasPresentes].sort(() => Math.random() - 0.5).slice(0, qtdPistas);
+      sorteadas.forEach(l => {
+        const num = letraParaNum[l];
+        fixos.add(num);
+        palpitePorNum[num] = l;
+      });
+
+      // Seleciona automaticamente o primeiro número editável
+      const primeiroLivre = [...mensagemNorm].find(c => ehLetra(c) && !fixos.has(letraParaNum[c]));
+      if (primeiroLivre) numSelecionado = letraParaNum[primeiroLivre];
+
+      document.getElementById("feedback").textContent = "";
+      render();
+    }
+
+    function render() {
+      const board = document.getElementById("cipherBoard");
+      board.innerHTML = "";
+
+      // Agrupa por palavra para não quebrar palavras no meio da linha
+      const palavras = mensagemNorm.split(" ");
+      palavras.forEach(palavra => {
+        const wordWrap = document.createElement("div");
+        wordWrap.className = "flex flex-wrap gap-1";
+
+        for (const ch of palavra) {
+          if (ehLetra(ch)) {
+            const num = letraParaNum[ch];
+            const box = document.createElement("button");
+            box.type = "button";
+            box.className = "cipher-box touch-manipulation";
+
+            if (fixos.has(num)) box.classList.add("fixed");
+            if (num === numSelecionado) box.classList.add("active");
+            if (statusPorNum[num] === "ok") box.classList.add("correct");
+            if (statusPorNum[num] === "err") box.classList.add("wrong");
+
+            const val = palpitePorNum[num] || "";
+            box.innerHTML = `<span class="cipher-letter">${val}</span><span class="cipher-num">${num}</span>`;
+            if (!fixos.has(num)) {
+              box.addEventListener("click", () => {
+                numSelecionado = num;
+                render();
+              });
+            }
+            wordWrap.appendChild(box);
+          } else {
+            const p = document.createElement("span");
+            p.className = "cipher-punct";
+            p.textContent = ch;
+            wordWrap.appendChild(p);
+          }
+        }
+        board.appendChild(wordWrap);
+      });
+
+      // Progresso
+      const unicos = [...new Set([...mensagemNorm].filter(ehLetra).map(c => letraParaNum[c]))];
+      const preenchidos = unicos.filter(n => palpitePorNum[n]).length;
+      document.getElementById("progresso").textContent = `${preenchidos}/${unicos.length} códigos`;
+      document.getElementById("infoNumero").textContent = numSelecionado
+        ? `Código selecionado: #${numSelecionado}`
+        : "Toque em um número para começar";
+
+      renderTeclado();
+    }
+
+    function renderTeclado() {
+      const tec = document.getElementById("teclado");
+      tec.innerHTML = "";
+      const usadas = new Set(Object.values(palpitePorNum).filter(Boolean));
+
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(l => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const emUso = usadas.has(l);
+        b.className = `min-h-[40px] rounded-lg font-bold text-xs sm:text-sm border transition touch-manipulation ${
+          emUso
+            ? "bg-slate-200 text-slate-500 border-slate-300"
+            : "bg-white hover:bg-indigo-50 active:bg-indigo-100 border-slate-300 text-slate-800 shadow-sm"
+        }`;
+        b.textContent = l;
+        b.addEventListener("click", () => atribuirLetra(l));
+        tec.appendChild(b);
+      });
+
+      // Botão apagar
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "col-span-2 sm:col-span-4 min-h-[40px] rounded-lg font-bold text-xs bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 transition touch-manipulation";
+      del.textContent = "⌫ Limpar código";
+      del.addEventListener("click", () => atribuirLetra(""));
+      tec.appendChild(del);
+    }
+
+    function atribuirLetra(letra) {
+      if (!numSelecionado || fixos.has(numSelecionado)) return;
+      if (letra) palpitePorNum[numSelecionado] = letra;
+      else delete palpitePorNum[numSelecionado];
+      delete statusPorNum[numSelecionado];
+      document.getElementById("feedback").textContent = "";
+
+      // Avança para o próximo código vazio
+      if (letra) {
+        const prox = [...mensagemNorm].find(c => ehLetra(c) && !fixos.has(letraParaNum[c]) && !palpitePorNum[letraParaNum[c]]);
+        if (prox) numSelecionado = letraParaNum[prox];
+      }
+      render();
+      checarVitoriaAutomatica();
+    }
+
+    function checarVitoriaAutomatica() {
+      const unicos = [...new Set([...mensagemNorm].filter(ehLetra).map(c => letraParaNum[c]))];
+      const tudoCerto = unicos.every(n => palpitePorNum[n] === numParaLetra[n]);
+      if (tudoCerto) {
+        unicos.forEach(n => statusPorNum[n] = "ok");
+        const fb = document.getElementById("feedback");
+        fb.className = "text-center text-sm font-bold text-emerald-700 mt-5";
+        fb.textContent = `Parabéns! Mensagem decifrada: ${atual.termo}`;
+        render();
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.key === "Backspace" || e.key === "Delete") {
+        atribuirLetra("");
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        atribuirLetra(e.key.toUpperCase());
+      }
+    });
+
+    document.getElementById("btnVerificar").addEventListener("click", () => {
+      const unicos = [...new Set([...mensagemNorm].filter(ehLetra).map(c => letraParaNum[c]))];
+      let erros = 0;
+      unicos.forEach(n => {
+        if (!palpitePorNum[n]) return;
+        if (palpitePorNum[n] === numParaLetra[n]) statusPorNum[n] = "ok";
+        else { statusPorNum[n] = "err"; erros++; }
+      });
+      const fb = document.getElementById("feedback");
+      if (erros === 0 && unicos.every(n => palpitePorNum[n])) {
+        fb.className = "text-center text-sm font-bold text-emerald-700 mt-5";
+        fb.textContent = `Perfeito! Mensagem decifrada: ${atual.termo}`;
+      } else if (erros > 0) {
+        fb.className = "text-center text-sm font-bold text-rose-700 mt-5";
+        fb.textContent = `Há ${erros} código(s) incorreto(s) em vermelho.`;
+      } else {
+        fb.className = "text-center text-sm font-bold text-slate-600 mt-5";
+        fb.textContent = "Até aqui tudo certo! Continue decifrando.";
+      }
+      render();
+    });
+
+    document.getElementById("btnDica").addEventListener("click", () => {
+      const alvo = (numSelecionado && !fixos.has(numSelecionado) && palpitePorNum[numSelecionado] !== numParaLetra[numSelecionado])
+        ? numSelecionado
+        : [...new Set([...mensagemNorm].filter(ehLetra).map(c => letraParaNum[c]))]
+            .find(n => !fixos.has(n) && palpitePorNum[n] !== numParaLetra[n]);
+      if (!alvo) return;
+      palpitePorNum[alvo] = numParaLetra[alvo];
+      fixos.add(alvo);
+      statusPorNum[alvo] = "ok";
+      render();
+      checarVitoriaAutomatica();
+    });
+
+    document.getElementById("btnRevelar").addEventListener("click", () => {
+      const unicos = [...new Set([...mensagemNorm].filter(ehLetra).map(c => letraParaNum[c]))];
+      unicos.forEach(n => {
+        palpitePorNum[n] = numParaLetra[n];
+        statusPorNum[n] = "ok";
+      });
+      const fb = document.getElementById("feedback");
+      fb.className = "text-center text-sm font-bold text-indigo-800 mt-5";
+      fb.textContent = `Termo revelado: ${atual.termo}`;
+      render();
+    });
+
+    document.getElementById("livroSelect").addEventListener("change", () => { atualizarBanco(); novoJogo(); });
+    document.getElementById("dificuldadeSelect").addEventListener("change", novoJogo);
+    document.getElementById("btnNovo").addEventListener("click", novoJogo);
+
+    init();
+  </script>
+</body>
+</html>
