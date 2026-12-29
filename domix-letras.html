@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domix de Letras — Conscienciologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .domix-grid {
+      display: grid;
+      gap: 2px;
+      background-color: #1e293b;
+      border: 3px solid #1e293b;
+      border-radius: 6px;
+      margin: 0 auto;
+    }
+    .cell-wrapper {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cell-active { background-color: #ffffff; }
+    .cell-fixed { background-color: #e2e8f0; color: #0f172a; font-weight: 800; user-select: none; }
+    .cell-hyphen { background-color: #cbd5e1; color: #475569; font-weight: 800; user-select: none; }
+    .cell-input {
+      width: 100%; height: 100%; border: none; background: transparent;
+      text-align: center; font-weight: 700; text-transform: uppercase;
+      color: #0f172a; outline: none; padding: 0; cursor: pointer;
+    }
+    .cell-word-highlight { background-color: #dbeafe !important; }
+    .cell-focused { background-color: #1d4ed8 !important; }
+    .cell-focused .cell-input { color: #ffffff !important; }
+    .cell-correct { background-color: #dcfce7 !important; }
+    .cell-correct .cell-input { color: #166534 !important; }
+    .cell-wrong { background-color: #fee2e2 !important; }
+    .cell-wrong .cell-input { color: #991b1b !important; }
+    .word-chip.selected { background-color: #1d4ed8; color: #fff; border-color: #1e40af; }
+    .word-chip.used { text-decoration: line-through; opacity: 0.45; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-4 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex items-center justify-between lg:justify-start gap-3">
+        <a href="index.html" class="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">← Portal</a>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Domix de Letras</h1>
+          <p class="text-[11px] text-slate-500" id="statusDicionario">A inicializar acervo...</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <select id="livroSelect" class="col-span-2 sm:col-span-1 border border-slate-300 rounded-md px-2.5 py-2 text-xs bg-white sm:max-w-[200px]">
+          <option value="todos">Todos os livros</option>
+        </select>
+        <select id="tipoSelect" class="border border-slate-300 rounded-md px-2 py-2 text-xs bg-white">
+          <option value="unicas" selected>Só 1 palavra</option>
+          <option value="todas">Compostas + Únicas</option>
+        </select>
+        <select id="dificuldadeSelect" class="border border-slate-300 rounded-md px-2 py-2 text-xs bg-white">
+          <option value="8">Fácil (8 palavras)</option>
+          <option value="12" selected>Médio (12 palavras)</option>
+          <option value="16">Difícil (16 palavras)</option>
+        </select>
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-md text-center touch-manipulation">
+          Carregar JSON<input type="file" id="jsonFileInput" accept=".json" class="hidden" />
+        </label>
+        <button id="btnNovo" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-2 rounded-md touch-manipulation">
+          Novo Jogo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-4 pt-3">
+    <div class="bg-sky-50 border border-sky-200 text-sky-950 rounded-lg px-3.5 py-2 text-xs sm:text-sm leading-snug">
+      <strong>Como jogar:</strong> Encaixe todas as palavras da lista (agrupadas por número de letras) na grelha, partindo da palavra já preenchida. Pode <strong>digitar diretamente</strong> nas casas ou <strong>tocar numa palavra da lista</strong> e depois na casa inicial do espaço correspondente.
+    </div>
+  </div>
+
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+    <section class="lg:col-span-7 flex flex-col items-center">
+      <div class="w-full overflow-x-auto flex justify-center py-2">
+        <div id="gridContainer" class="domix-grid"></div>
+      </div>
+
+      <div class="mt-3 grid grid-cols-3 gap-2 w-full max-w-md">
+        <button id="btnVerificar" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2.5 rounded-md touch-manipulation">Verificar</button>
+        <button id="btnDica" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 rounded-md touch-manipulation">Dica (Letra)</button>
+        <button id="btnRevelar" class="bg-slate-600 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 rounded-md touch-manipulation">Revelar Tudo</button>
+      </div>
+    </section>
+
+    <aside class="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-3.5 shadow-sm max-h-[520px] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Lista de Palavras</h2>
+        <span id="contadorPalavras" class="text-xs font-bold text-blue-700"></span>
+      </div>
+      <div id="wordBank" class="space-y-4"></div>
+    </aside>
+  </main>
+
+  <script>
+    const FALLBACK = [
+      { termo: "ADCON", grade: "ADCON", palavra_unica: true },
+      { termo: "AMBIENTEX", grade: "AMBIENTEX", palavra_unica: true },
+      { termo: "ANDROCHACRA", grade: "ANDROCHACRA", palavra_unica: true },
+      { termo: "ANDROSSOMA", grade: "ANDROSSOMA", palavra_unica: true },
+      { termo: "ANTIPENSENE", grade: "ANTIPENSENE", palavra_unica: true },
+      { termo: "ASSEDIN", grade: "ASSEDIN", palavra_unica: true },
+      { termo: "ASSIM", grade: "ASSIM", palavra_unica: true },
+      { termo: "AUTOPENSENE", grade: "AUTOPENSENE", palavra_unica: true },
+      { termo: "CONSCIEX", grade: "CONSCIEX", palavra_unica: true },
+      { termo: "CONSCIN", grade: "CONSCIN", palavra_unica: true },
+      { termo: "DESSOMA", grade: "DESSOMA", palavra_unica: true },
+      { termo: "HOLOSSOMA", grade: "HOLOSSOMA", palavra_unica: true }
+    ];
+
+    let acervo = {}, banco = [...FALLBACK];
+    let grid = [], placedWords = [], rows = 0, cols = 0;
+    let fixedWord = null, activeDir = "across", activeWord = null, focusedCell = null;
+    let selectedBankWord = null;
+
+    const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+
+    function prepararEntrada(item) {
+      let grade = (item.grade || "").toUpperCase().trim();
+      if (!grade && item.termo) {
+        grade = item.termo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, "-").replace(/[^A-Z\-]/g, "");
+      }
+      if (!grade || grade.length < 4 || grade.length > 20) return null;
+      return {
+        termo: item.termo || grade,
+        grade,
+        palavra_unica: typeof item.palavra_unica === "boolean" ? item.palavra_unica : !grade.includes("-")
+      };
+    }
+
+    function atualizarBanco() {
+      const id = document.getElementById("livroSelect").value;
+      const tipo = document.getElementById("tipoSelect").value;
+      let base = id === "todos" ? Object.values(acervo).flat() : (acervo[id] || []);
+      if (!base.length) base = [...FALLBACK];
+      if (tipo === "unicas") base = base.filter(v => v.palavra_unica);
+      const vistos = new Set();
+      banco = base.filter(v => !vistos.has(v.grade) && vistos.add(v.grade));
+      document.getElementById("statusDicionario").textContent = `${banco.length} termos disponíveis`;
+    }
+
+    async function init() {
+      const sel = document.getElementById("livroSelect");
+      try {
+        const cat = await (await fetch("livros/index.json")).json();
+        for (const l of cat) {
+          sel.innerHTML += `<option value="${l.id}">${l.titulo}</option>`;
+          const dados = await (await fetch(l.arquivo)).json();
+          acervo[l.id] = dados.map(prepararEntrada).filter(Boolean);
+        }
+      } catch {}
+      atualizarBanco();
+      novoJogo();
+    }
+
+    document.getElementById("jsonFileInput").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const id = "local_" + Date.now();
+          acervo[id] = JSON.parse(ev.target.result).map(prepararEntrada).filter(Boolean);
+          const sel = document.getElementById("livroSelect");
+          sel.innerHTML += `<option value="${id}">${f.name.replace(/\.json$/i, "")}</option>`;
+          sel.value = id;
+          atualizarBanco();
+          novoJogo();
+        } catch (err) { alert("Erro ao ler JSON: " + err.message); }
+      };
+      r.readAsText(f, "utf-8");
+    });
+
+    function podeColocar(board, SIZE, word, r, c, dir) {
+      if (r < 0 || c < 0) return false;
+      if (dir === "across" && c + word.length >= SIZE) return false;
+      if (dir === "down" && r + word.length >= SIZE) return false;
+      const bR = dir === "across" ? r : r - 1, bC = dir === "across" ? c - 1 : c;
+      const aR = dir === "across" ? r : r + word.length, aC = dir === "across" ? c + word.length : c;
+      if (bR >= 0 && bC >= 0 && board[bR][bC]) return false;
+      if (aR < SIZE && aC < SIZE && board[aR][aC]) return false;
+      let inter = 0;
+      for (let i = 0; i < word.length; i++) {
+        const rr = dir === "across" ? r : r + i, cc = dir === "across" ? c + i : c;
+        const cur = board[rr][cc], ch = word[i];
+        if (ch === "-") {
+          if (cur) return false;
+          if (dir === "across" ? ((rr > 0 && board[rr-1][cc]) || (rr < SIZE-1 && board[rr+1][cc])) : ((cc > 0 && board[rr][cc-1]) || (cc < SIZE-1 && board[rr][cc+1]))) return false;
+          continue;
+        }
+        if (cur && cur !== ch) return false;
+        if (cur === ch) inter++;
+        else if (dir === "across" ? ((rr > 0 && board[rr-1][cc]) || (rr < SIZE-1 && board[rr+1][cc])) : ((cc > 0 && board[rr][cc-1]) || (cc < SIZE-1 && board[rr][cc+1]))) return false;
+      }
+      return inter > 0;
+    }
+
+    function gerarGrade(targetCount) {
+      const pool = [...banco].sort(() => Math.random() - 0.5).slice(0, Math.min(targetCount * 6, banco.length));
+      pool.sort((a, b) => b.grade.length - a.grade.length);
+      const SIZE = 40;
+      const board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+      const placed = [];
+
+      const first = pool.shift(); if (!first) return;
+      const sr = Math.floor(SIZE / 2), sc = Math.floor((SIZE - first.grade.length) / 2);
+      for (let i = 0; i < first.grade.length; i++) board[sr][sc + i] = first.grade[i];
+      placed.push({ ...first, row: sr, col: sc, dir: "across", fixed: true });
+
+      for (const entry of pool) {
+        if (placed.length >= targetCount) break;
+        let best = null, bestScore = Infinity;
+        for (const p of placed) {
+          const nd = p.dir === "across" ? "down" : "across";
+          for (let i = 0; i < entry.grade.length; i++) {
+            const ch = entry.grade[i]; if (ch === "-") continue;
+            for (let j = 0; j < p.grade.length; j++) {
+              if (ch !== p.grade[j]) continue;
+              const r = nd === "across" ? p.row + j : p.row - i;
+              const c = nd === "across" ? p.col - i : p.col + j;
+              if (podeColocar(board, SIZE, entry.grade, r, c, nd)) {
+                const dist = Math.abs(r - SIZE / 2) + Math.abs(c - SIZE / 2);
+                if (dist < bestScore) { bestScore = dist; best = { r, c, dir: nd }; }
+              }
+            }
+          }
+        }
+        if (best) {
+          for (let i = 0; i < entry.grade.length; i++) {
+            board[best.dir === "across" ? best.r : best.r + i][best.dir === "across" ? best.c + i : best.c] = entry.grade[i];
+          }
+          placed.push({ ...entry, row: best.r, col: best.c, dir: best.dir, fixed: false });
+        }
+      }
+
+      let minR = SIZE, maxR = 0, minC = SIZE, maxC = 0;
+      for (let r = 0; r < SIZE; r++)
+        for (let c = 0; c < SIZE; c++)
+          if (board[r][c]) { minR = Math.min(minR, r); maxR = Math.max(maxR, r); minC = Math.min(minC, c); maxC = Math.max(maxC, c); }
+
+      rows = maxR - minR + 1; cols = maxC - minC + 1;
+      grid = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => board[minR + r][minC + c]));
+      placedWords = placed.map(p => ({ ...p, row: p.row - minR, col: p.col - minC }));
+      fixedWord = placedWords.find(p => p.fixed);
+    }
+
+    function ehFixa(r, c) {
+      if (!fixedWord) return false;
+      return fixedWord.dir === "across"
+        ? (r === fixedWord.row && c >= fixedWord.col && c < fixedWord.col + fixedWord.grade.length)
+        : (c === fixedWord.col && r >= fixedWord.row && r < fixedWord.row + fixedWord.grade.length);
+    }
+
+    function renderizar() {
+      const container = document.getElementById("gridContainer");
+      const maxWidth = Math.min(window.innerWidth - 32, 680);
+      const cellSize = Math.max(20, Math.min(36, Math.floor(maxWidth / Math.max(cols, 1))));
+      container.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+      container.innerHTML = "";
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const val = grid[r][c];
+          const div = document.createElement("div");
+          div.className = "cell-wrapper"; div.dataset.r = r; div.dataset.c = c;
+
+          if (val === "-") {
+            div.classList.add("cell-hyphen");
+            div.style.fontSize = `${Math.floor(cellSize * 0.52)}px`;
+            div.textContent = "–";
+          } else if (val && ehFixa(r, c)) {
+            div.classList.add("cell-fixed");
+            div.style.fontSize = `${Math.floor(cellSize * 0.52)}px`;
+            div.textContent = val;
+          } else if (val) {
+            div.classList.add("cell-active");
+            const inp = document.createElement("input");
+            inp.type = "text"; inp.maxLength = 1; inp.className = "cell-input";
+            inp.style.fontSize = `${Math.floor(cellSize * 0.5)}px`;
+            inp.dataset.r = r; inp.dataset.c = c;
+            inp.addEventListener("click", () => {
+              if (selectedBankWord) {
+                preencherEspaco(r, c, selectedBankWord);
+              } else {
+                focarCelula(r, c, true);
+              }
+            });
+            inp.addEventListener("input", e => {
+              const clean = norm(e.target.value);
+              e.target.value = clean ? clean[0] : "";
+              div.classList.remove("cell-correct", "cell-wrong");
+              if (e.target.value) moverFoco(1);
+            });
+            inp.addEventListener("keydown", e => {
+              if (e.key === "Backspace" && !inp.value) { e.preventDefault(); moverFoco(-1); }
+              else if (e.key === "ArrowRight") { e.preventDefault(); activeDir = "across"; moverFoco(1); }
+              else if (e.key === "ArrowLeft") { e.preventDefault(); activeDir = "across"; moverFoco(-1); }
+              else if (e.key === "ArrowDown") { e.preventDefault(); activeDir = "down"; moverFoco(1); }
+              else if (e.key === "ArrowUp") { e.preventDefault(); activeDir = "down"; moverFoco(-1); }
+            });
+            div.appendChild(inp);
+          }
+          container.appendChild(div);
+        }
+      }
+
+      renderLista();
+    }
+
+    function renderLista() {
+      const bank = document.getElementById("wordBank");
+      bank.innerHTML = "";
+      const grupos = {};
+      placedWords.forEach(p => {
+        const tam = p.grade.length;
+        if (!grupos[tam]) grupos[tam] = [];
+        grupos[tam].push(p);
+      });
+
+      const tamanhos = Object.keys(grupos).map(Number).sort((a, b) => a - b);
+      document.getElementById("contadorPalavras").textContent = `${placedWords.length} palavras`;
+
+      for (const tam of tamanhos) {
+        const sec = document.createElement("div");
+        sec.innerHTML = `<h3 class="text-xs font-bold text-slate-700 mb-1.5">${tam} Letras</h3>`;
+        const wrap = document.createElement("div");
+        wrap.className = "flex flex-wrap gap-1.5";
+        grupos[tam].sort((a, b) => a.termo.localeCompare(b.termo)).forEach(p => {
+          const btn = document.createElement("button");
+          btn.className = `word-chip text-xs px-2.5 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-blue-50 font-semibold transition touch-manipulation ${p.fixed ? "used bg-slate-200" : ""} ${selectedBankWord && selectedBankWord.grade === p.grade ? "selected" : ""}`;
+          btn.textContent = p.termo;
+          btn.disabled = p.fixed;
+          btn.addEventListener("click", () => {
+            if (selectedBankWord && selectedBankWord.grade === p.grade) selectedBankWord = null;
+            else selectedBankWord = p;
+            renderLista();
+          });
+          wrap.appendChild(btn);
+        });
+        sec.appendChild(wrap);
+        bank.appendChild(sec);
+      }
+    }
+
+    function preencherEspaco(r, c, wordObj) {
+      const match = placedWords.find(p =>
+        !p.fixed && p.grade.length === wordObj.grade.length &&
+        ((p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) ||
+         (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length))
+      );
+      if (!match) {
+        focarCelula(r, c, true);
+        return;
+      }
+      for (let i = 0; i < wordObj.grade.length; i++) {
+        if (wordObj.grade[i] === "-") continue;
+        const rr = match.dir === "across" ? match.row : match.row + i;
+        const cc = match.dir === "across" ? match.col + i : match.col;
+        const inp = document.querySelector(`.cell-input[data-r="${rr}"][data-c="${cc}"]`);
+        if (inp) {
+          inp.value = wordObj.grade[i];
+          inp.parentElement.classList.remove("cell-correct", "cell-wrong");
+        }
+      }
+      selectedBankWord = null;
+      renderLista();
+    }
+
+    function focarCelula(r, c, toggle) {
+      if (toggle && focusedCell && focusedCell.r === r && focusedCell.c === c) activeDir = activeDir === "across" ? "down" : "across";
+      focusedCell = { r, c };
+      let match = placedWords.find(p => !p.fixed && p.dir === activeDir && ((p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) || (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length)));
+      if (!match) match = placedWords.find(p => !p.fixed && ((p.dir === "across" && p.row === r && c >= p.col && c < p.col + p.grade.length) || (p.dir === "down" && p.col === c && r >= p.row && r < p.row + p.grade.length)));
+      if (match) activeDir = match.dir;
+      activeWord = match;
+
+      document.querySelectorAll(".cell-wrapper").forEach(el => el.classList.remove("cell-word-highlight", "cell-focused"));
+      if (activeWord) {
+        for (let i = 0; i < activeWord.grade.length; i++) {
+          const rr = activeWord.dir === "across" ? activeWord.row : activeWord.row + i;
+          const cc = activeWord.dir === "across" ? activeWord.col + i : activeWord.col;
+          document.querySelector(`.cell-wrapper[data-r="${rr}"][data-c="${cc}"]`)?.classList.add("cell-word-highlight");
+        }
+      }
+      const f = document.querySelector(`.cell-wrapper[data-r="${r}"][data-c="${c}"]`);
+      if (f) { f.classList.add("cell-focused"); f.querySelector("input")?.focus(); }
+    }
+
+    function moverFoco(step) {
+      if (!focusedCell) return;
+      let nr = focusedCell.r, nc = focusedCell.c;
+      while (true) {
+        nr += activeDir === "down" ? step : 0; nc += activeDir === "across" ? step : 0;
+        if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) return;
+        const val = grid[nr][nc];
+        if (!val) return;
+        if (val === "-" || ehFixa(nr, nc)) continue;
+        focarCelula(nr, nc, false);
+        return;
+      }
+    }
+
+    function novoJogo() {
+      selectedBankWord = null;
+      const qtd = parseInt(document.getElementById("dificuldadeSelect").value, 10);
+      if (banco.length < 4) { alert("Poucos termos disponíveis para este filtro."); return; }
+      gerarGrade(qtd);
+      renderizar();
+    }
+
+    ["livroSelect", "tipoSelect", "dificuldadeSelect"].forEach(id => document.getElementById(id).addEventListener("change", () => { atualizarBanco(); novoJogo(); }));
+    document.getElementById("btnNovo").addEventListener("click", novoJogo);
+    document.getElementById("btnVerificar").addEventListener("click", () => {
+      document.querySelectorAll(".cell-input").forEach(inp => {
+        const div = inp.parentElement; div.classList.remove("cell-correct", "cell-wrong");
+        if (!inp.value) return;
+        div.classList.add(inp.value.toUpperCase() === grid[+inp.dataset.r][+inp.dataset.c] ? "cell-correct" : "cell-wrong");
+      });
+    });
+    document.getElementById("btnDica").addEventListener("click", () => {
+      if (!focusedCell) return;
+      const inp = document.querySelector(`.cell-input[data-r="${focusedCell.r}"][data-c="${focusedCell.c}"]`);
+      if (inp) { inp.value = grid[focusedCell.r][focusedCell.c]; inp.parentElement.classList.remove("cell-wrong"); inp.parentElement.classList.add("cell-correct"); moverFoco(1); }
+    });
+    document.getElementById("btnRevelar").addEventListener("click", () => {
+      document.querySelectorAll(".cell-input").forEach(inp => {
+        inp.value = grid[+inp.dataset.r][+inp.dataset.c];
+        inp.parentElement.classList.remove("cell-wrong");
+        inp.parentElement.classList.add("cell-correct");
+      });
+    });
+
+    init();
+  </script>
+</body>
+</html>
